@@ -1,5 +1,6 @@
 /** Casos de ponta a ponta. `cozinha` = interface sem 3D (rápida); `cinema` = com WebGL. */
-import { AXE, eq, KEY, METER, ok, state, until, VOICE } from './apoio.mjs';
+import { resolve } from 'node:path';
+import { AXE, eq, KEY, METER, ok, serve, state, until, VOICE } from './apoio.mjs';
 const T = (p, t) => p.getByRole('button', { name: t }), ROUTES = ['inicio', 'explorar', 'catalogo', 'geladeira', 'viagem', 'viagem-italia', 'favoritos', 'planejamento', 'compras', 'configuracoes', 'receita-guacamole', 'montagem-acai-com-frutas', 'cozinha-espaguete-ao-pomodoro'];
 const seed = { pantry: ['tomate', 'cebola', 'morango'], favorites: ['guacamole'], plan: [{ key: 'a', day: 0, slot: 1, id: 'guacamole', servings: 4 }], history: [{ id: 'onigiri', at: 1 }] };
 export const CASES = [
@@ -91,5 +92,9 @@ export const CASES = [
   }]),
   ...['dark', 'light'].map((theme) => [`acessibilidade (axe) no tema ${theme === 'dark' ? 'escuro' : 'claro'}`, async ({ open }) => { const p = await open('inicio', { seed, theme, reduced: true }), bad = []; await p.addScriptTag({ path: AXE }); for (const r of ROUTES) { await p.evaluate((x) => { location.hash = x; }, r); await p.waitForTimeout(200); const v = await p.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] })); for (const x of v.violations) bad.push(`${r}: ${x.id} (${x.nodes.length}) ${x.nodes[0].target} ${x.nodes[0].any[0]?.message ?? ''}`.slice(0, 260)); } ok(!bad.length, `\n   ${bad.join('\n   ')}`); }]),
   ['arquivo único: abre do disco, sem servidor', async ({ file }) => { const p = await file('receita-onigiri'); await p.getByRole('heading', { name: 'Onigiri' }).waitFor(); await until(p, () => { const i = document.querySelector('.hero-photo img'); return i?.complete && i.naturalWidth > 0; }, 'foto embutida'); await p.evaluate(() => { location.hash = 'cozinha-onigiri'; }); await T(p, 'Feito, próxima').click(); eq((await state(p)).cook.onigiri.done, [0], 'progresso salvo'); }],
+  ['arquivo único: abre em quadro isolado, sem armazenamento', async ({ open, ctx }) => {
+    const srv = await serve(resolve('dist-arquivo')); await open('inicio'); const q = await ctx().newPage(), err = []; q.on('pageerror', (e) => err.push(e.message));
+    try { await q.goto(`${srv.url}index.html`); await q.setContent(`<iframe sandbox="allow-scripts" style="width:1200px;height:700px" src="${srv.url}index.html"></iframe>`); const f = q.frameLocator('iframe'); await f.getByRole('button', { name: 'Pular introdução' }).click(); const fr = q.frames()[1]; for (const [h, t] of [['configuracoes', 'Configurações'], ['compras', 'Lista de compras']]) { await fr.evaluate((x) => { location.hash = x; }, h); await f.getByRole('heading', { name: t, level: 1 }).waitFor(); } await fr.evaluate(() => { location.hash = 'configuracoes'; }); await f.getByText('Este navegador bloqueou o armazenamento').waitFor(); ok(!err.length, err.join('; ')); } finally { srv.close(); }
+  }],
   ['arquivo único: o motor 3D também funciona do disco', async ({ file }) => { const p = await file('viagem', 'cinema'); await until(p, () => document.querySelector('.stage').style.opacity === '1', 'globo desenhado', null, 45000); }, 'cinema'],
 ];

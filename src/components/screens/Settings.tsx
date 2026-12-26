@@ -15,7 +15,7 @@ const TIERS = { economico: 'Econômico', equilibrado: 'Equilibrado', cinematogra
 export function Settings() {
   useStage(null, 'dourado'); const p = useApp((s) => s.prefs), voice = useSyncExternalStore(narration.subscribe, narration.state), [ask, setAsk] = useState(false), [law, setLaw] = useState(false), [lawText, setLawText] = useState(''), [offline, setOffline] = useState<'sim' | 'nao' | 'arquivo'>('nao'), [stats, setStats] = useState<{ fps: number; tier: string } | null>(null);
   useStageEvent('stats', (s) => setStats({ fps: Math.round(s.fps), tier: s.tier }));
-  useEffect(() => { if (location.protocol === 'file:') setOffline('arquivo'); else void navigator.serviceWorker?.getRegistration().then((r) => setOffline(r?.active ? 'sim' : 'nao')); }, []);
+  useEffect(() => { if (location.protocol === 'file:') setOffline('arquivo'); else try { void navigator.serviceWorker?.getRegistration().then((r) => setOffline(r?.active ? 'sim' : 'nao')).catch(() => {}); } catch { /* moldura isolada: sem service worker */ } }, []);
   const auto = webgl ? detectTier() : null;
   const save = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(snapshot(), null, 1)], { type: 'application/json' })); a.download = 'flavora-meus-dados.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
   const load = async (f?: File) => { if (!f) return; try { const d = JSON.parse(await f.text()); if (!d || typeof d !== 'object' || !d.prefs) throw new Error(); act.load(d); act.toast('Dados restaurados'); } catch { act.toast('Este arquivo não é uma cópia da FLAVORA'); } };

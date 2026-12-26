@@ -13,6 +13,8 @@ Gerado por `node tools/documentos.mjs` a partir dos arquivos e dados do projeto.
 | Ingredientes 3D da geladeira | 89 | `src/models/pantry.ts` | Geometria e rótulos procedurais |
 | Texturas de alimentos e materiais | todas | `src/models/textures.ts` | Ruído e desenho em tela, sem arquivos |
 | Ilustrações dos pratos | 30 em 2 tamanhos | `src/assets/fotos` (736 KB) | Os mesmos modelos 3D renderizados no Blender Cycles. São renderizações, não fotografias |
+| Capa da página de vendas | 2 formatos | `vendas/img/capa-*.webp` | Nove e oito pratos em uma mesa, no Blender Cycles (`tools/fotos/mesa.py`) |
+| Vídeo da página de vendas | 2 formatos | `vendas/img/montagem*` | Gravação quadro a quadro do próprio aplicativo (`tools/gravar.mjs`), sem som |
 
 ## Visuais de terceiros
 

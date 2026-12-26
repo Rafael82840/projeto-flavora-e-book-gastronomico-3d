@@ -11,7 +11,8 @@
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "node tests/e2e/run.mjs"
+    "test:e2e": "node tests/e2e/run.mjs",
+    "test:vendas": "node tests/e2e/vendas.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

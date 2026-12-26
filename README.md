@@ -24,6 +24,16 @@ npm run build:single   # arquivo único, em dist-arquivo/index.html
 
 Para testar no celular pela mesma rede Wi-Fi: `npx vite preview --host --port 4173` e abra o endereço mostrado. O uso sem internet e a instalação exigem HTTPS ou `localhost`, por regra dos navegadores.
 
+## Página de vendas
+
+`vendas/` é uma página estática pronta para hospedar, com preço de R$ 27,90. Abra `vendas/index.html` no navegador para ver.
+
+- **Ligar a venda:** no fim de `vendas/index.html`, preencha `CHECKOUT` com o link de pagamento e `VENDEDOR` com nome, CPF ou CNPJ e contato. Sem o link, a página mostra um aviso de prévia no lugar de fingir uma compra.
+- **Atualizar as receitas da amostra:** `node tools/vendas.mjs` refaz `dados.js`, miniaturas e fontes a partir da base do aplicativo.
+- **Testar:** `npm run test:vendas`.
+
+O vídeo sai do próprio aplicativo, com `tools/gravar.mjs`, e a imagem da capa, de `tools/fotos/mesa.py`.
+
 ## Publicar
 
 `dist/` contém só arquivos estáticos com caminhos relativos: serve em qualquer hospedagem, inclusive em subpasta. Nada foi publicado durante o desenvolvimento.
@@ -43,4 +53,5 @@ Os testes de ponta a ponta usam o Playwright, que não vem nas dependências: `n
 - [Arquitetura](docs/ARQUITETURA.md): como as partes conversam e onde mexer.
 - [Inventário](docs/INVENTARIO.md): recursos visuais e sonoros, origem e licença.
 - [Relatório de testes e limitações](docs/RELATORIO-TESTES.md).
+- [Ficha do projeto](docs/FICHA-DO-PROJETO.md): decisões e pendências.
 - [Validação prática](docs/VALIDACAO-PRATICA.md): as 30 receitas que ainda precisam ir ao fogão.

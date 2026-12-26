@@ -7,8 +7,9 @@ Resultados da versão 1.0.0, medidos em 26 de dezembro de 2026 no Chromium, em u
 | Conjunto | Resultado |
 | --- | --- |
 | Testes unitários (`npm test`) | 103 de 103 |
-| Ponta a ponta, interface | 34 de 34 |
+| Ponta a ponta, interface | 35 de 35 |
 | Ponta a ponta, cenas 3D | 9 de 9 |
+| Página de vendas (`npm run test:vendas`) | 18 de 18 |
 | Erros no console durante os testes | nenhum |
 
 ## O que cada pedido cobriu
@@ -52,6 +53,10 @@ Para repetir: `node tools/desempenho.mjs cenas globo` e `node tools/desempenho.m
 - No carrossel sem 3D, a imagem cobria o botão "Mesa de casa".
 - A geladeira fazia de 408 a 1.020 desenhos por quadro. Agora faz de 105 a 562.
 - A montagem do prato mais pesado levava 238 ms. Agora leva 37 ms.
+- No fim da montagem, louças claras estouravam de brilho. A luz final foi reduzida.
+- Peças grandes atravessavam o fundo de tigelas, até 0,20 na salada grega. Agora a forma real é conferida ao assentar (`tools/encaixe.mjs` mede os 30 pratos).
+- Em celular com a barra do navegador aberta (390 x 664), o título final cobria o prato. O prato agora sobe para o espaço livre.
+- Em quadro isolado ou com armazenamento bloqueado, o aplicativo não abria. Agora abre e avisa que as escolhas valem só até fechar.
 - O alarme se movia tanto que dificultava tocar no botão de parar.
 
 ## Limitações

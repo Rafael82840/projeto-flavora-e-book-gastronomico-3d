@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>FLAVORA: livro de receitas em 3D</title>
+<meta name="claude:search" content="Página de vendas da FLAVORA, um livro de receitas em 3D que abre no navegador, por R$ 27,90. Quem visita marca ingredientes em uma amostra da geladeira e vê quais pratos dá para fazer, assiste a um prato se montar, percorre as 30 receitas de seis países e lê as dúvidas. Visual vermelho, azul e amarelo com pratos ilustrados. Também chamada de landing page ou página de venda de e-book.">
+<meta name="description" content="Trinta receitas de seis países em um livro 3D que abre no navegador. Marque o que há na geladeira e veja o que dá para cozinhar. R$ 27,90, pagamento único.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:'Bodoni Moda';font-weight:400 900;font-display:swap;src:url(fontes/bodoni-moda.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-weight:400 700;font-display:swap;src:url(fontes/instrument-sans.woff2) format('woff2')}
+:root{color-scheme:light;--red:#a4001c;--wine:#38060f;--cream:#fff6ec;--blue:#06182a;--sky:#a9d2e2;--sun:#ffc834;--g:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--red);color:var(--wine);font:17px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}img,video,svg{display:block;max-width:100%;height:auto}
+h1,h2{font-family:'Bodoni Moda',Didot,'Times New Roman',serif;font-weight:500;line-height:1.05;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(42px,5.1vw,76px)}h2{font-size:clamp(34px,4.2vw,56px)}h3{font-size:18px;font-weight:600;line-height:1.3}p{text-wrap:pretty;max-width:62ch}
+a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section,header,footer{padding-inline:max(var(--g),calc(50vw - 640px))}section{padding-block:clamp(64px,8vw,112px)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border:0;border-radius:99px;background:var(--cream);color:var(--wine);font:600 18px/1.2 'Instrument Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}.cta.red{background:var(--red);color:var(--cream)}
+
+header{display:flex;align-items:center;gap:28px;min-height:68px;background:var(--cream)}
+header svg{width:132px;height:auto;overflow:visible}header nav{display:flex;gap:26px;margin-left:auto}header nav a{padding:12px 0;text-decoration:none;font-weight:500}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+header .cta{min-height:44px;padding:8px 20px;font-size:16px}
+
+.hero{position:relative;color:var(--cream);padding-block:0;background:var(--red);display:grid;align-items:center;min-height:min(calc(100svh - 68px),56.25vw);isolation:isolate}
+.hero picture{position:absolute;inset:0;z-index:-1}.hero img{width:100%;height:100%;object-fit:cover;object-position:left center}.hero picture::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#a4001c 8%,#a4001c00 48%)}
+.hero div{width:min(36vw,500px);padding-block:48px}.hero p{margin:22px 0 32px;font-size:clamp(17px,1.4vw,20px)}
+
+.fridge{background:var(--sky);color:#0a2334}.fridge>p{margin:14px 0 36px;font-size:19px}
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:10px;border:0;margin:0;padding:0}.chips legend{padding:0;margin-bottom:14px;font-weight:600}
+.chips label{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:12px;background:#e4f2f6;font-weight:500;cursor:pointer;user-select:none}
+.chips input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.chips label:has(:checked){background:#0a2334;color:#fff}.chips label:has(:focus-visible){outline:3px solid #0a2334;outline-offset:3px}
+.found{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:12px}
+.found figure{position:relative;overflow:hidden;border-radius:18px;background:var(--c)}.found figure:first-child{grid-row:1/3}
+.found img{width:100%;height:100%;object-fit:cover;aspect-ratio:1}.found figure:first-child img{aspect-ratio:4/5}
+.found figcaption{position:absolute;inset:auto 0 0;padding:44px 16px 14px;color:#fff;background:linear-gradient(transparent,var(--c) 62%);font-size:14px;line-height:1.35}.found b{display:block;font-size:16px}.found figure:first-child figcaption{padding:72px 22px 20px;font-size:17px}.found figure:first-child b{font:500 30px/1.1 'Bodoni Moda',serif;margin-bottom:6px}
+.try{grid-template-rows:auto 1fr}.found{grid-column:2;grid-row:1/3}.sum{font-size:19px;font-weight:500;min-height:6.2em}
+
+.film{padding:0;background:var(--blue);color:#f4faf9;position:relative}.film .t{padding:clamp(64px,8vw,104px) max(var(--g),calc(50vw - 640px)) 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end}.film .t p{font-size:19px}
+.film .v{position:relative;max-width:1280px;margin:auto;padding:0 var(--g) clamp(64px,8vw,104px)}.film video{width:100%;height:auto;border-radius:20px;background:#0d3350}
+.film button{position:absolute;right:calc(var(--g) + 16px);bottom:calc(clamp(64px,8vw,104px) + 16px);min-height:48px;padding:10px 20px;border:0;border-radius:99px;background:#f4faf9;color:#06182a;font:600 16px 'Instrument Sans',system-ui,sans-serif;cursor:pointer}
+
+.all{background:var(--cream);padding-inline:0;padding-bottom:0}.all .t{padding-inline:max(var(--g),calc(50vw - 640px));margin-bottom:40px;display:grid;gap:14px}.all .t p{font-size:19px}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.wall h3{padding:0 16px 12px;font:500 26px/1.1 'Bodoni Moda',serif}
+.wall figure{position:relative;background:var(--c)}.wall img{width:100%;aspect-ratio:1;object-fit:cover}.wall figcaption{padding:10px 16px 16px;min-height:66px;color:#fff;font-size:15px;line-height:1.3;font-weight:500}
+
+.cook{background:var(--sun);color:#2b1a00;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(36px,7vw,112px);align-items:center}
+.cook img{width:100%;border-radius:36px;border:8px solid #2b1a00;background:#2b1a00}.cook dl{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:36px}.cook dt{font-weight:600;font-size:19px;margin-bottom:4px}
+
+.buy{background:var(--red);color:var(--cream);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px clamp(36px,6vw,96px);align-items:end}
+.price{font:500 clamp(76px,13.2vw,196px)/.9 'Bodoni Moda',serif;letter-spacing:-.03em;margin:22px 0 18px -.03em;white-space:nowrap}.price small{font-size:.36em;letter-spacing:0;vertical-align:1.02em;margin-right:.12em}
+.buy ul{border-top:1px solid #ffffff59}.buy li{padding:12px 0;border-bottom:1px solid #ffffff59}.buy .cta{margin-top:30px;min-width:min(100%,340px)}.note{margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--wine);max-width:440px;font-size:15px}.note.hit{outline:3px solid var(--sun)}
+
+.faq{background:#fff;color:#1f1512;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:32px 64px}
+details{border-bottom:1px solid #1f151233}summary{display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:600;font-size:18px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:'+';font-size:26px;line-height:1;color:var(--red)}details[open] summary::after{content:'\2212'}details p{padding-bottom:22px}
+footer{background:var(--wine);color:var(--cream);padding-block:44px 48px;display:flex;flex-wrap:wrap;gap:18px 48px;align-items:center;justify-content:space-between;font-size:15px}footer svg{width:120px;height:auto}
+
+.bar{position:fixed;inset:auto 0 0;z-index:9;display:none;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--g) calc(10px + env(safe-area-inset-bottom));background:var(--cream);box-shadow:0 -6px 24px #38060f33}.bar b{font:500 26px/1 'Bodoni Moda',serif}.bar .cta{min-height:48px;padding:8px 24px}
+
+@media(max-width:899px){
+ header nav{display:none}header .cta{margin-left:auto}
+ .hero{display:block;min-height:0;padding-inline:0}.hero div{width:auto;padding:16px var(--g) 48px}.hero picture{position:static;display:block}.hero img{height:auto;aspect-ratio:1/.94;max-height:max(200px,calc(100svh - 400px));object-position:center 40%;mask-image:linear-gradient(#000 82%,transparent)}.hero picture::after{content:none}
+ .try,.film .t,.buy,.faq,.cook{grid-template-columns:minmax(0,1fr)}.try{grid-template-rows:none}.found{grid-column:auto;grid-row:auto;order:-2}.sum{min-height:0;order:-1}.fridge>p{margin-bottom:24px}.try{gap:18px}.chips{gap:8px}.chips legend{margin-bottom:10px}footer{padding-bottom:112px}.buy{align-items:start}
+ .cook img{width:min(100%,300px);margin:auto;order:2}
+ .wall{display:block}.wall article{padding-bottom:28px}.wall h3{padding-inline:var(--g)}.wall .r{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);padding-inline:var(--g);gap:10px;scrollbar-width:none}.wall figure{flex:0 0 156px;scroll-snap-align:start;border-radius:14px;overflow:hidden}
+ .all{padding-bottom:28px}.bar.on{display:flex}
+}
+@media(min-width:900px){.wall .r{display:contents}.wall article{display:flex;flex-direction:column}.wall figure{flex:1}}
+@media(max-width:560px){.cook dl{grid-template-columns:1fr;gap:20px}.found figure:first-child{grid-column:1/3;grid-row:auto}.found{grid-template-columns:1fr 1fr;grid-template-rows:none}.found figure:first-child img{aspect-ratio:1.5}.hero .cta,.buy .cta{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <svg id="marca" viewBox="0 -3 672 106" role="img" aria-label="FLAVORA" fill="currentColor"></svg>
+  <nav aria-label="Seções"><a href="#geladeira">Geladeira</a><a href="#receitas">Receitas</a><a href="#cozinha">Na cozinha</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="cta red" href="#comprar" data-buy>Comprar</a>
+</header>
+<main>
+<section class="hero">
+  <picture><source media="(max-width:899px)" srcset="img/capa-alta.webp"><img src="img/capa-larga.webp" width="2000" height="1125" alt="Mesa vermelha vista de cima com espaguete, salada grega, crepes com morangos, açaí, tacos, guacamole e onigiri, em ilustração 3D"></picture>
+  <div><h1>Descubra o sabor do que você tem.</h1><p>FLAVORA é um livro de receitas em 3D que abre no navegador. Marque o que há na sua geladeira, veja o prato se montar na tela e cozinhe com o passo a passo ao lado.</p><a class="cta" href="#comprar" data-buy>Comprar por R$ 27,90</a></div>
+</section>
+
+<section class="fridge" id="geladeira">
+  <h2>O que tem na sua geladeira?</h2><p>Toque no que você tem. Esta amostra usa as 30 receitas do livro.</p>
+  <div class="try"><fieldset class="chips"><legend>Ingredientes</legend></fieldset><div class="found"></div><p class="sum" role="status"></p></div>
+</section>
+
+<section class="film">
+  <div class="t"><h2>Role a tela e o prato se monta</h2><p>Cada receita mostra os ingredientes na ordem em que entram no prato. Aqui, a salada grega, gravada dentro do livro.</p></div>
+  <div class="v"><video muted loop playsinline preload="metadata" aria-label="Gravação da tela: tomate, pepino, pimentão, cebola, azeitonas e queijo feta caem em camadas até formar a salada grega"></video><button type="button" id="pausa">Pausar</button></div>
+</section>
+
+<section class="all" id="receitas">
+  <div class="t"><h2>Trinta receitas de seis países</h2><p>Do cuscuz de milho ao donburi de tofu, com sugestões de troca para os ingredientes mais difíceis de achar.</p></div>
+  <div class="wall"></div>
+</section>
+
+<section class="cook" id="cozinha">
+  <img src="img/cozinha.webp" width="780" height="1560" loading="lazy" alt="Tela do modo cozinha com a etapa do molho e um temporizador em contagem">
+  <div><h2>Na hora de cozinhar, uma etapa por vez</h2>
+  <dl><div><dt>Temporizadores</dt><dd>Um para cada etapa que precisa, e vários ao mesmo tempo.</dd></div><div><dt>Leitura em voz alta</dt><dd>Usa a voz em português do seu aparelho, quando ele tem uma.</dd></div><div><dt>Porções ajustáveis</dt><dd>Mude o número de pessoas e as medidas se refazem.</dd></div><div><dt>Letras grandes</dt><dd>Para ler com o celular apoiado na bancada.</dd></div><div><dt>Lista de compras</dt><dd>Junta o que falta para as receitas que você escolher.</dd></div><div><dt>Semana planejada</dt><dd>Distribua os pratos pelos dias e a lista de compras se atualiza.</dd></div></dl></div>
+</section>
+
+<section class="buy" id="comprar">
+  <div><h2>O livro completo</h2><p class="price"><small>R$</small>27,90</p><p>Pagamento único. Menos de R$ 1 por receita.</p>
+  <a class="cta" href="#comprar" data-buy="final">Comprar a FLAVORA</a><p class="note" id="aviso" hidden>Prévia da página: o pagamento ainda não está ligado a este botão.</p></div>
+  <ul><li>30 receitas de Brasil, Itália, México, Japão, Grécia e França</li><li>Todos os pratos em 3D, montados camada por camada</li><li>Geladeira que sugere o que dá para fazer</li><li>Viagem por um globo com cinco pratos em cada país</li><li>Modo cozinha com temporizadores</li><li>Planejamento da semana e lista de compras</li><li>Trilha sonora original, que você liga se quiser</li><li>Sem cadastro e sem anúncios dentro do livro</li></ul>
+</section>
+
+<section class="faq" id="duvidas">
+  <h2>Antes de comprar</h2>
+  <div>
+  <details open><summary>Preciso instalar alguma coisa?</summary><p>Não. A FLAVORA abre no navegador do celular, do tablet ou do computador. Suas escolhas ficam guardadas no próprio aparelho.</p></details>
+  <details><summary>Funciona em celular mais simples?</summary><p>As cenas em 3D pedem um navegador atual e pesam mais em aparelhos antigos. O modo Cozinha mostra as mesmas receitas sem 3D, carrega mais rápido e gasta menos bateria.</p></details>
+  <details><summary>As receitas foram testadas?</summary><p>Ainda não passaram por uma cozinha de teste. Foram escritas a partir de proporções conhecidas e revisadas no papel, e o livro avisa em cada uma que falta essa validação. Prove o sal e acompanhe o ponto no seu fogão.</p></details>
+  <details><summary>As imagens são fotos dos pratos?</summary><p>Não. São ilustrações em 3D criadas para o livro. O prato feito em casa vai ficar diferente.</p></details>
+  <details><summary>Tem calorias e alergênicos?</summary><p>Cada receita lista os alergênicos dos ingredientes. O livro não traz calorias nem promete efeito na saúde. Se você tem alergia, confira também o rótulo de cada produto.</p></details>
+  <details><summary>Posso desistir da compra?</summary><p>Sim. Em compras pela internet, o artigo 49 do Código de Defesa do Consumidor dá 7 dias para desistir e receber o valor de volta.</p></details>
+  </div>
+</section>
+</main>
+<footer><svg id="marca2" viewBox="0 -3 672 106" role="img" aria-label="FLAVORA" fill="currentColor"></svg><p>Descubra o sabor do que você tem.</p><p id="vendedor" hidden></p></footer>
+<div class="bar"><b>R$ 27,90</b><a class="cta red" href="#comprar" data-buy>Comprar</a></div>
+
+<script src="dados.js"></script>
+<script>
+{
+  /* Para vender: cole aqui o link do checkout e os dados do vendedor (nome, CPF ou CNPJ e contato). */
+  const CHECKOUT = '', VENDEDOR = '';
+
+  const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
+  for (const id of ['#marca', '#marca2']) $(id).innerHTML = `<path d="${BASE.logo}"/>`;
+  if (VENDEDOR) { $('#vendedor').hidden = false; $('#vendedor').textContent = VENDEDOR; }
+  if (CHECKOUT) for (const a of $$('[data-buy]')) a.href = CHECKOUT;
+  else {
+    $('#aviso').hidden = false; const b = $('[data-buy=final]'); b.setAttribute('aria-describedby', 'aviso');
+    b.addEventListener('click', (e) => { e.preventDefault(); $('#aviso').classList.add('hit'); setTimeout(() => $('#aviso').classList.remove('hit'), 1600); });
+  }
+
+  // Geladeira: mesma conta do livro (src/utils/match.ts).
+  const have = new Set(['tomate', 'cebola', 'coentro', 'limao', 'ovo', 'manteiga']), ing = BASE.ingredients, owns = (id) => id === 'agua' || have.has(id) || !!ing[id]?.[1];
+  const list = (a) => new Intl.ListFormat('pt-BR').format(a);
+  const match = (r) => {
+    let total = 0, points = 0, real = 0; const miss = [], swap = [];
+    for (const x of r.need) {
+      if (x.id === 'agua' || (ing[x.id][1] && !have.has(x.id))) continue;
+      total++; if (have.has(x.id)) { points++; real++; continue; }
+      const s = x.s.find(owns); if (s) { swap.push([x.id, s]); points += .75; if (have.has(s)) real++; } else miss.push(x.id);
+    }
+    const pct = !miss.length && !swap.length ? 100 : Math.min(99, Math.floor(!total ? 100 : !real ? 0 : points / total * 100));
+    return { r, pct, miss, swap, o: !miss.length ? (swap.length ? 1 : 0) : miss.length <= 3 ? 2 : 3 };
+  };
+  const low = (id) => ing[id][0].toLowerCase();
+  const say = (m) => !m.miss.length ? (m.swap.length ? `Dá para fazer trocando ${low(m.swap[0][0])} por ${low(m.swap[0][1])}` : 'Dá para fazer agora') : m.miss.length > 3 ? `Faltam ${m.miss.length} ingredientes` : `${m.miss.length > 1 ? 'Faltam' : 'Falta'} ${list(m.miss.map(low))}`;
+  const draw = () => {
+    const all = BASE.recipes.map(match).sort((a, b) => a.o - b.o || b.pct - a.pct || a.miss.length - b.miss.length || a.r.name.localeCompare(b.r.name, 'pt-BR')), ok = all.filter((m) => !m.miss.length).length;
+    $('.found').innerHTML = all.slice(0, 3).map((m) => `<figure style="--c:${m.r.c}"><img src="img/${m.r.id}.webp" alt=""><figcaption><b>${m.r.name}</b>${say(m)}</figcaption></figure>`).join('');
+    $('.sum').textContent = !have.size ? 'Marque pelo menos um ingrediente para ver sugestões.' : `${ok ? `Com ${have.size === 1 ? 'esse ingrediente' : `esses ${have.size} ingredientes`} você já faz ${ok} ${ok > 1 ? 'receitas' : 'receita'} do livro.` : 'Nenhuma receita completa ainda. Marque mais um ingrediente.'} A conta considera que você tem sal, pimenta, azeite, óleo e açúcar.`;
+  };
+  $('.chips').insertAdjacentHTML('beforeend', BASE.chips.map((id) => `<label><input type="checkbox" id="i-${id}" value="${id}"${have.has(id) ? ' checked' : ''}>${ing[id][0][0].toUpperCase()}${ing[id][0].slice(1)}</label>`).join(''));
+  $('.chips').addEventListener('change', (e) => { have[e.target.checked ? 'add' : 'delete'](e.target.value); draw(); }); draw();
+
+  $('.wall').innerHTML = BASE.countries.map((c) => `<article><h3>${c.name}</h3><div class="r" tabindex="0" role="group" aria-label="Receitas: ${c.name}">${BASE.recipes.filter((r) => r.country === c.id).map((r) => `<figure style="--c:${r.c}"><img src="img/${r.id}.webp" width="320" height="320" loading="lazy" alt=""><figcaption>${r.name}</figcaption></figure>`).join('')}</div></article>`).join('');
+
+  // Vídeo sem som: só roda visível, e nunca sozinho para quem pediu menos movimento.
+  const v = $('video'), b = $('#pausa'), small = matchMedia('(max-width:699px)').matches ? '-celular' : ''; let held = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  v.poster = `img/montagem${small}.webp`; v.innerHTML = `<source src="img/montagem${small}.webm" type="video/webm"><source src="img/montagem${small}.mp4" type="video/mp4">`; v.load();
+  const label = () => { b.textContent = v.paused ? 'Assistir' : 'Pausar'; }; v.addEventListener('play', label); v.addEventListener('pause', label); label();
+  b.addEventListener('click', () => { held = !v.paused; if (held) v.pause(); else v.play().catch(label); });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!held) v.play().catch(label); } else v.pause(); }, { threshold: .35 }).observe(v);
+
+  const seen = new Map(), bar = new IntersectionObserver((es) => { for (const e of es) seen.set(e.target, e.isIntersecting || (e.target.id !== 'comprar' && e.boundingClientRect.top > 0)); $('.bar').classList.toggle('on', ![...seen.values()].some(Boolean)); });
+  bar.observe($('.hero .cta')); bar.observe($('#comprar'));
+}
+</script>
+</body>
+</html>

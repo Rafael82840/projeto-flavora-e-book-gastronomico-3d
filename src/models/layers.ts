@@ -31,7 +31,7 @@ export interface BuildOptions {
   record: boolean;
 }
 
-const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _s = new THREE.Vector3();
+const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _s = new THREE.Vector3();
 const _e = new THREE.Euler(), _axis = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 /** Queda com um quique curto. */
@@ -110,7 +110,7 @@ class Placed extends Instances {
 /** Muitas peças soltas, com colisão entre si e com a louça. */
 class Scattered extends Instances {
   private track: DropTrack;
-  constructor(label: string, sound: LayerSound, id: PieceId, n: number, o: ScatterOptions, floor: (x: number, z: number) => number, record: boolean, r: Rng) {
+  constructor(label: string, sound: LayerSound, id: PieceId, n: number, o: ScatterOptions, floor: (x: number, z: number) => number, record: boolean, r: Rng, wall = floor) {
     super(label, sound, id, n, true, r);
     const p = piece(id), scale = Array.from({ length: n }, () => o.size * (1 + (r() - 0.5) * (o.vary ?? 0.25)));
     const h = o.height ?? 1.3;
@@ -134,8 +134,24 @@ class Scattered extends Instances {
         _q.setFromUnitVectors(UP, _axis).multiply(_q2.setFromAxisAngle(UP, r() * Math.PI * 2));
       } else _q.setFromEuler(_e.set(r() * 6.28, r() * 6.28, r() * 6.28));
       _q.toArray(this.quat, i * 4);
+      this.keepInside(i, p.geo.attributes.position, wall);
     }
     this.ready();
+  }
+  /** A física trata cada peça como bola. Aqui a forma real é conferida: o que atravessaria a louça volta para dentro. */
+  private keepInside(i: number, shape: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, wall: (x: number, z: number) => number) {
+    const p = _p.fromArray(this.pos, i * 3), x0 = p.x, y0 = p.y, z0 = p.z, step = Math.max(1, Math.floor(shape.count / 90));
+    for (let k = 0; k < 8; k++) {
+      let deep = 0;
+      for (let v = 0; v < shape.count; v += step) { _v.fromBufferAttribute(shape, v).multiplyScalar(this.size[i]).applyQuaternion(_q).add(p); deep = Math.max(deep, wall(_v.x, _v.z) - _v.y); }
+      if (deep < 0.03) break;
+      const d = Math.hypot(p.x, p.z), back = d > 0.3 ? 1 - Math.min(0.12, (deep * 0.5) / d) : 1; p.x *= back; p.z *= back; p.y += deep * 0.6;
+    }
+    const dx = p.x - x0, dy = p.y - y0, dz = p.z - z0; if (!dx && !dy && !dz) return;
+    p.toArray(this.pos, i * 3);
+    // O desvio entra aos poucos na queda gravada, para a peça não saltar no fim.
+    const { data, frames } = this.track, count = this.size.length;
+    for (let f = 0; f < frames; f++) { const w = frames > 1 ? f / (frames - 1) : 1, o = (f * count + i) * 3; data[o] += dx * w; data[o + 1] += dy * w; data[o + 2] += dz * w; }
   }
   protected position(i: number, q: number, out: THREE.Vector3) {
     if (q >= 1 || this.track.frames === 1) { out.fromArray(this.pos, i * 3); if (q < 1) out.y += (1 - q) * 1.4; } else sampleDrop(this.track, i, q, out);
@@ -223,7 +239,7 @@ export class DishBuilder {
     // A superfície própria nunca fica abaixo da louça, e nada passa da borda.
     const on = o.on, floor = on ? (x: number, z: number) => Math.max(on(x, z), this.floor(x, z)) : this.floor;
     const limit = o.limit ?? this.vessel.inner * (this.vessel.inner > 1.2 ? 0.8 : 0.94);
-    return this.add(new Scattered(label, sound, id, count, { ...o, limit: this.vessel.wide ? undefined : limit }, floor, this.opt.record, this.r));
+    return this.add(new Scattered(label, sound, id, count, { ...o, limit: this.vessel.wide ? undefined : limit }, floor, this.opt.record, this.r, this.floor));
   }
   mesh(label: string, geo: Geo, mat: Material, how: Entrance = 'cresce', sound: LayerSound = 'grave', at: Place = [0, 0, 0], free = true) {
     const m = new THREE.Mesh(geo, mat); m.name = mat.name;

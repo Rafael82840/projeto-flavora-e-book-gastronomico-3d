@@ -47,7 +47,9 @@ export function sanitize(raw: unknown): Saved {
 }
 let memory: string | null = null;
 export let storageOk = true;
-const read = (): Saved => { try { return sanitize(JSON.parse(localStorage.getItem(KEY) ?? 'null')); } catch { storageOk = typeof localStorage !== 'undefined'; try { return sanitize(JSON.parse(memory ?? 'null')); } catch { return structuredClone(DEFAULTS); } } };
+/** Só de tocar em `localStorage`, um quadro isolado ou um navegador com dados bloqueados já lança erro. */
+const stored = (): string | null => { try { return localStorage.getItem(KEY); } catch { storageOk = false; return memory; } };
+const read = (): Saved => { try { return sanitize(JSON.parse(stored() ?? 'null')); } catch { return structuredClone(DEFAULTS); } };
 const KEYS = Object.keys(DEFAULTS) as (keyof Saved)[];
 export const snapshot = (s: Saved = useApp.getState()): Saved => Object.fromEntries(KEYS.map((k) => [k, s[k]])) as unknown as Saved;
 
