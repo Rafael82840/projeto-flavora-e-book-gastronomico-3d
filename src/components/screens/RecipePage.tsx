@@ -1,0 +1,37 @@
+import { useEffect, useState } from 'react';
+import { useStage } from '../../hooks/system';
+import { PENDING_KITCHEN_TEST, ALLERGENS, allergensOf, CATEGORIES, ingredient, recipe, SOURCES, type Recipe, type RecipeIngredient, type Source } from '../../recipes';
+import { act, DAYS, SLOTS, useApp } from '../../store/store';
+import { formatIngredient } from '../../utils/quantity';
+import { Icon } from '../icons';
+import { cap, countryName, Dialog, Fav, Kinetic, Meta, Photo, Stepper } from '../ui';
+import { useHero } from './Home';
+
+export const useServings = (r: Recipe) => useApp((s) => s.servings[r.id] ?? r.servings);
+export const Links = ({ list }: { list: Source[] }) => <p className="sources">Fontes: {list.map((s, i) => <span key={s.url}>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noreferrer noopener">{s.label}<Icon name="externo" size={13} /></a></span>)}</p>;
+export function IngredientItem({ x, factor, mark, onMark, owned }: { x: RecipeIngredient; factor: number; mark?: boolean; onMark?: () => void; owned?: boolean }) {
+  const q = formatIngredient(x, factor), [open, setOpen] = useState(false), body = <><span className="ing-q">{q.text}</span><span className="ing-n">{q.name}{x.optional && <em> (opcional)</em>}{(x.note || q.alt) && <small>{[q.alt, x.note].filter(Boolean).join(' · ')}</small>}</span></>;
+  return <li className={`ing ${mark ? 'done' : ''}`}>{onMark ? <button type="button" className="ing-main" role="checkbox" aria-checked={!!mark} onClick={onMark}><i className="box">{mark && <Icon name="certo" size={16} />}</i>{body}</button> : <span className="ing-main">{body}{owned && <span className="owned"><Icon name="certo" size={16} /><span>na geladeira</span></span>}</span>}
+    {x.subs && <><button type="button" className="btn text small" aria-expanded={open} onClick={() => setOpen(!open)}>Trocar</button>{open && <ul className="subs">{x.subs.map((s) => <li key={s.id}><b>{cap(ingredient(s.id).name)}.</b> {s.note}</li>)}</ul>}</>}</li>;
+}
+export function PlanDialog({ r, open, onClose }: { r: Recipe; open: boolean; onClose: () => void }) {
+  const servings = useServings(r), plan = useApp((s) => s.plan);
+  return <Dialog open={open} onClose={onClose} title="Colocar na semana"><p className="lead">{r.name}, {servings} {servings === 1 ? 'porção' : 'porções'}. Toque em uma refeição.</p><div className="slot-grid">{DAYS.map((d, day) => <div key={d}><b>{d}</b>{SLOTS.map((s, slot) => { const n = plan.filter((m) => m.day === day && m.slot === slot).length; return <button key={s} type="button" className="chip" onClick={() => { act.addMeal({ day, slot, id: r.id, servings }); act.toast(`${r.name}: ${d}, ${s.toLowerCase()}`, { label: 'Ver semana', run: () => { location.hash = 'planejamento'; } }); onClose(); }}>{s}{n > 0 && <small> ({n})</small>}</button>; })}</div>)}</div></Dialog>;
+}
+export function RecipePage({ id }: { id: string }) {
+  const r = recipe(id)!, servings = useServings(r), cine = useStage({ kind: 'dish', id, ambience: r.ambience, layout: 'page' }, r.ambience), hero = useHero(), [planning, setPlanning] = useState(false);
+  const note = useApp((s) => s.notes[id] ?? ''), pantry = useApp((s) => s.pantry), cook = useApp((s) => s.cook[id]), inList = useApp((s) => s.extra.some((x) => x.id === id)), factor = servings / r.servings, allergens = allergensOf(r);
+  useEffect(() => { act.visit(id); }, [id]);
+  const started = cook && !cook.finished && (cook.step > 0 || cook.done.length > 0);
+  return <main className="recipe"><section className="hero page-hero" ref={hero} data-stage><div className="hero-text"><p className="eyebrow">{countryName(r)}<i />{CATEGORIES[r.category]}</p><Kinetic text={r.name} /><p className="tagline">{r.tagline}</p><Meta r={r} servings={servings} /><div className="actions"><a className="btn solid big" href={`#cozinha-${id}`}><Icon name="chef" />{started ? 'Continuar preparo' : 'Cozinhar'}</a>{cine && <a className="btn ghost big" href={`#montagem-${id}`}><Icon name="camadas" />Montar<span className="wide-only">&nbsp;o prato</span></a>}<Fav r={r} /></div></div>{!cine && <Photo r={r} eager className="hero-photo" />}</section>
+    <div className="sheet recipe-body">
+      <section className="recipe-lead"><div><p className="lead">{r.description}</p>{r.adaptation && <p className="adapted"><b>Receita adaptada.</b> {r.adaptation}</p>}{PENDING_KITCHEN_TEST.includes(r.id) && <p className="note">Ainda sem validação prática: esta receita foi escrita a partir de fontes e proporções conhecidas, mas não foi testada em cozinha.</p>}</div><Photo r={r} /></section>
+      <section className="recipe-cols"><div className="ings"><header><h2>Ingredientes</h2><Stepper value={servings} onChange={(n) => act.servings(id, n)} label="Porções" /></header>{r.yields && <p className="note">Rendimento original: {r.yields}, para {r.servings} {r.servings === 1 ? 'porção' : 'porções'}.</p>}<ul>{r.ingredients.map((x) => <IngredientItem key={x.id} x={x} factor={factor} owned={pantry.includes(x.id)} />)}</ul>
+        <div className="actions"><button type="button" className="btn ghost" onClick={() => { if (inList) { act.unshop(id); act.toast('Retirada da lista de compras'); } else { act.shop(id, servings); act.toast('Ingredientes na lista de compras', { label: 'Abrir lista', run: () => { location.hash = 'compras'; } }); } }}><Icon name={inList ? 'certo' : 'compras'} />{inList ? 'Na lista de compras' : 'Levar à lista de compras'}</button><button type="button" className="btn ghost" onClick={() => setPlanning(true)}><Icon name="agenda" />Planejar</button></div>
+        <h3>Utensílios</h3><p>{r.tools.join(', ')}.</p></div>
+        <div className="steps"><h2>Preparo</h2>{factor !== 1 && <p className="note">Lista recalculada para {servings}. Medidas citadas no texto das etapas e tempos de fogo seguem a receita original, de {r.servings} {r.servings === 1 ? 'porção' : 'porções'}.</p>}<ol>{r.steps.map((s, i) => <li key={i}><h3>{s.title}</h3><p>{s.text}</p>{s.warn && <p className="warn"><Icon name="alerta" size={18} />{s.warn}</p>}{s.timer && <p className="step-timer"><Icon name="tempo" size={18} />{s.timer.label}: {s.timer.seconds >= 60 ? `${Math.round(s.timer.seconds / 6) / 10} min`.replace('.', ',') : `${s.timer.seconds} s`}</p>}</li>)}</ol><a className="btn solid big" href={`#cozinha-${id}`}><Icon name="chef" />Abrir passo a passo</a></div></section>
+      <section className="facts"><div><h3>Alergênicos</h3>{allergens.length ? <p><b>Contém {allergens.map((a) => ALLERGENS[a].toLowerCase()).join(', ')}.</b></p> : <p>Nenhum dos alergênicos catalogados aparece na lista de ingredientes.</p>}<p>{r.allergenNote ?? 'Confira o rótulo dos industrializados: pode haver traços.'}</p></div><div><h3>Cuidados</h3><ul>{r.care.map((c) => <li key={c}>{c}</li>)}</ul></div><div><h3>Conservação</h3><p>{r.storage.text}</p><Links list={[SOURCES[r.storage.source]]} /></div><div><h3>Apresentação</h3><p>{r.plating}</p></div></section>
+      <section className="curiosity"><h2>Curiosidade</h2><blockquote>{r.curiosity.text}</blockquote><Links list={r.curiosity.sources} /></section>
+      <section className="notes"><label htmlFor="nota"><Icon name="nota" />Minhas anotações</label><textarea id="nota" rows={4} value={note} placeholder="Ajustes de sal, tempo do seu forno, o que mudaria da próxima vez" onChange={(e) => act.note(id, e.target.value)} /><small role="status">{note ? 'Salvo neste aparelho' : 'Fica só neste aparelho'}</small></section>
+    </div><PlanDialog r={r} open={planning} onClose={() => setPlanning(false)} /></main>;
+}

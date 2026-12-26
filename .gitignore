@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-arquivo/
+entrega/
+*.log
+.env
+.env.*
+*.pem
+*.key
+.vercel/
+.DS_Store
