@@ -1,0 +1,50 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>montagem do vídeo</title>
+<style>
+@font-face{font-family:'Bodoni Moda';font-weight:400 900;src:url(../../vendas/fontes/bodoni-moda.woff2)}
+@font-face{font-family:'Instrument Sans';font-weight:400 700;src:url(../../vendas/fontes/instrument-sans.woff2)}
+*{margin:0;box-sizing:border-box}html,body{background:#000}
+#q{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff6ec;font-family:'Instrument Sans'}#q.f45{height:1350px}
+#cena{position:absolute;inset:0 0 auto;width:1080px;height:1920px;transform-origin:50% 60%}
+#cena img.fundo{position:absolute;width:1080px;height:1920px}
+#tela{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden;border-radius:49px}#tela img{width:390px;height:844px;display:block}
+#tela::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.13),transparent 32%);border-radius:inherit}
+#som{position:absolute;inset:0;background:linear-gradient(rgba(20,2,4,.62),rgba(20,2,4,.3) 24%,transparent 40%)}
+.tx{position:absolute;left:80px;right:80px;top:250px}.f45 .tx{top:84px}
+.l{display:block;white-space:nowrap;width:max-content;font-family:'Bodoni Moda';font-weight:700;line-height:1.02;padding-bottom:.08em;text-shadow:0 .02em .18em rgba(20,2,4,.38)}
+.m{display:flex;gap:44px;font-size:54px;font-weight:600;margin-top:14px;text-shadow:0 2px 14px rgba(20,2,4,.5)}.m b{color:#ffc834;font-weight:600}
+.fim{position:absolute;left:80px;right:80px;top:250px;text-align:center}.f45 .fim{top:76px}.fim svg{width:860px;display:block;margin:0 auto;filter:drop-shadow(0 3px 18px rgba(20,2,4,.45))}
+.fim p{font-size:52px;font-weight:600;margin-top:26px;text-shadow:0 2px 14px rgba(20,2,4,.5)}.fim .p{font-family:'Bodoni Moda';font-weight:700;font-size:112px;line-height:1;color:#ffc834;margin-top:20px}.fim .c{font-size:58px;margin-top:18px}
+</style>
+<div id="q"><div id="cena"><img class="fundo" alt=""><div id="tela" hidden><img alt=""></div></div><div id="som"></div><div id="t"></div></div>
+<script src="../../vendas/dados.js"></script>
+<script type="module">
+import { CENAS, FPS } from './roteiro.js';
+const Q = new URLSearchParams(location.search), F = Q.get('quadros'), f45 = Q.get('f') === '45', anuncio = Q.get('uso') === 'anuncio', q = document.querySelector('#q'), cena = document.querySelector('#cena'), fundo = cena.querySelector('.fundo'), tela = document.querySelector('#tela'), T = document.querySelector('#t');
+if (f45) q.className = 'f45';
+await Promise.all(['700 100px "Bodoni Moda"', '600 50px "Instrument Sans"'].map((x) => document.fonts.load(x)));
+const cantos = await (await fetch(`${F}/final/celular/tela.json`)).json().catch(() => null), pad = (n, k = 4) => String(n).padStart(k, '0');
+const out = (x) => 1 - (1 - Math.min(1, Math.max(0, x))) ** 3, med = document.createElement('canvas').getContext('2d');
+const cabe = (t, max) => { med.font = '700 100px "Bodoni Moda"'; return Math.min(max, (100 * 916) / med.measureText(t).width); };
+/** Homografia do retângulo w x h para quatro cantos (sentido horário desde o alto à esquerda). */
+const mat = (w, h, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) => { const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, d = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / d, k = (dx1 * sy - sx * dy1) / d; return `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1].join()})`; };
+const img = (el, src) => new Promise((r) => { if (el.dataset.s === src) return r(); el.dataset.s = src; el.onload = () => el.decode().then(r, r); el.onerror = () => { throw Error('faltou ' + src); }; el.src = src; });
+/** Linhas entram subindo, uma depois da outra. O gancho já nasce pronto no quadro zero. */
+const linhas = (ls, k, seco, max) => ls.map((t, i) => { const e = seco ? 1 : out((k - i * 2) / 8); return `<span class="l" style="font-size:${cabe(t, max)}px;opacity:${Math.min(1, e * 1.6)};transform:translateY(${(1 - e) * 46}px)">${t}</span>`; }).join('');
+window.quadro = async (n) => {
+  const c = CENAS.find((x) => n >= x.ini && n < x.ini + x.n), k = n - c.ini, s = k / FPS; let h = '', y = f45 ? -130 : 0;
+  if (c.id === 'fim') {
+    await img(fundo, `${F}/mesa.png`); tela.hidden = true; const u = k / c.n; cena.style.transform = `translateY(${f45 ? -250 : 0}px) scale(${1.16 - 0.11 * out(u * 1.15)}) rotate(${-2.4 * (1 - out(u * 1.1))}deg)`;
+    const a = (d) => { const e = out((k - d) / 9); return `style="opacity:${e};transform:translateY(${(1 - e) * 34}px)"`; };
+    h = `<div class="fim"><svg viewBox="0 -3 672 106" fill="#fff6ec" ${a(0)}><path d="${BASE.logo}"/></svg><p ${a(8)}>30 receitas em 3D</p><p class="p" ${a(16)}>R$ 27,90</p><p class="c" ${a(32)}>${anuncio ? 'Toque em “Saiba mais”' : 'Link na bio'}</p></div>`;
+  } else {
+    await img(fundo, `${F}/final/${c.id}/${pad(k)}.png`); tela.hidden = c.id !== 'celular'; if (c.id === 'celular' && f45) y = -330;
+    cena.style.transform = `translateY(${y}px)`;
+    if (c.id === 'celular') { await img(tela.firstElementChild, k < 40 ? `${F}/tela/a${pad(k, 3)}.jpg` : `${F}/tela/b${pad(k - 40, 3)}.jpg`); tela.style.transform = mat(390, 844, cantos[k].map(([a, b]) => [a * 1080, b * 1920])); }
+    const t = c.textos?.find((x) => k >= x.de && k < x.ate);
+    if (t) h = `<div class="tx">${linhas(t.t, k - t.de, t.de === 0 && c.ini === 0, c.id === 'celular' ? 118 : 170)}</div>`;
+    else if (c.prato) { const p = k - (c.pratoDe ?? 0), e = out((p - 4) / 8); h = `<div class="tx">${linhas(c.prato[1].split('|'), p, false, 136)}<div class="m" style="opacity:${e};transform:translateY(${(1 - e) * 30}px)"><b>${c.prato[2]}</b><span>${c.prato[0]} de 6</span></div></div>`; }
+  }
+  T.innerHTML = h; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+window.pronto = true;
+</script>

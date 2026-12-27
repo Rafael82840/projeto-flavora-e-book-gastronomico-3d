@@ -131,14 +131,17 @@ footer{background:var(--wine);color:var(--cream);padding-block:44px 48px;display
 <script src="dados.js"></script>
 <script>
 {
-  /* Para vender: cole aqui o link do checkout e os dados do vendedor (nome, CPF ou CNPJ e contato). */
-  const CHECKOUT = '', VENDEDOR = '';
+  /* Link do checkout e dados do vendedor (nome, CPF ou CNPJ e contato). Sem checkout, a página avisa que é uma prévia. */
+  const CHECKOUT = 'https://pay.kiwify.com.br/ZUYUQPv', VENDEDOR = '';
 
   const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
   for (const id of ['#marca', '#marca2']) $(id).innerHTML = `<path d="${BASE.logo}"/>`;
   if (VENDEDOR) { $('#vendedor').hidden = false; $('#vendedor').textContent = VENDEDOR; }
-  if (CHECKOUT) for (const a of $$('[data-buy]')) a.href = CHECKOUT;
-  else {
+  if (CHECKOUT) {
+    // Leva a origem do anúncio (utm, src, sck) até a venda.
+    const to = new URL(CHECKOUT); for (const [k, v] of new URLSearchParams(location.search)) if (/^(utm_[a-z]+|src|sck)$/.test(k)) to.searchParams.set(k, v.slice(0, 120));
+    for (const a of $$('[data-buy]')) a.href = to.href;
+  } else {
     $('#aviso').hidden = false; const b = $('[data-buy=final]'); b.setAttribute('aria-describedby', 'aviso');
     b.addEventListener('click', (e) => { e.preventDefault(); $('#aviso').classList.add('hit'); setTimeout(() => $('#aviso').classList.remove('hit'), 1600); });
   }

@@ -37,6 +37,7 @@ T = (1.6, 0, 0) if kind == 'larga' else (0, 0, 0)
 area((T[0] - 6.5, 5.5, 6.2), T, (3.2, 3.2), 1500, lin('#fff0dc')); area((T[0] + 7, 4, 4.5), T, (2, 4), 330, lin('#ffc9a0')); area((T[0] + 1, -8, 6), T, (6, 3), 260, lin('#ffffff'))
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); sc.collection.objects.link(co); sc.camera = co; cam.lens = 60
 el = math.radians(62); aim = Vector((.35, .1, .1)) if kind == 'larga' else Vector((0, 0, .1)); span = 9.6 if kind == 'larga' else 5.4
+if kind == 'alta' and H > 1.5 * W: aim, span = Vector((0, 1.55, .1)), 5.7   # vídeo vertical: pratos embaixo, texto em cima
 cam.sensor_fit = 'HORIZONTAL'; dist = span / 2 / math.tan(cam.angle / 2); d = Vector((0, -math.cos(el), math.sin(el))); co.location = aim + d * dist; co.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 8; cy.transparent_max_bounces = 24
 sc.render.resolution_x, sc.render.resolution_y = W, H; sc.render.resolution_percentage = 100
