@@ -10,13 +10,18 @@
 | --- | --- | --- |
 | 26/12/2026 | Preço de R$ 27,90 | Definido pelo dono do projeto |
 | 26/12/2026 | Pagamento único na página | Suposição, a confirmar |
+| 27/12/2026 | Produto criado na Kiwify, com checkout `https://pay.kiwify.com.br/ZUYUQPv`, garantia de 7 dias e área de membros | Pedido do dono do projeto |
+| 27/12/2026 | O comprador recebe `flavora.zip` na área de membros | A Kiwify não aceita HTML solto. No celular, o livro ainda precisa de um endereço público |
+| 27/12/2026 | Tema da divulgação: "Sobrou tomate na sua geladeira? 6 pratos antes de estragar" | Gancho com nota 84,4 na conferência da agência |
 | 26/12/2026 | A página diz que as receitas ainda não foram testadas e que as imagens são ilustrações | É o estado real do livro |
 
 ## Pendências
 
 | Tarefa | Responsável |
 | --- | --- |
-| Criar o checkout e colar o link em `CHECKOUT`, no fim de `vendas/index.html` | Dono do projeto |
-| Preencher `VENDEDOR` no mesmo lugar: nome, CPF ou CNPJ e contato | Dono do projeto |
-| Definir a entrega ao comprador: endereço hospedado ou arquivo | Dono do projeto |
+| Hospedar a página de vendas e o livro em endereço público e colocar o endereço na aula "Abrir o FLAVORA" | TI, depois da permissão no Cloudflare |
+| Preencher `VENDEDOR` no fim de `vendas/index.html`: nome, CPF ou CNPJ e contato | Dono do projeto |
+| Tornar o repositório privado antes de vender | Dono do projeto |
+| Fazer uma compra de teste e abrir o livro no celular | Dono do projeto |
+| Conectar o perfil e a conta de anúncios, criar o pixel (`divulgacao/META-ADS.md`) | Dono do projeto |
 | Preparar as 30 receitas e registrar em `docs/VALIDACAO-PRATICA.md` | Dono do projeto |

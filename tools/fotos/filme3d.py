@@ -52,7 +52,7 @@ def grow(o, T):
 
 SOBE, LONGE = float(os.environ.get('SOBE', 0)), float(os.environ.get('LONGE', 1))   # carrossel: abre espaço para o texto em cima
 def camera(keys, last, lens=62, fstop=.17, shift=.0):
-    c = bpy.data.cameras.new('c'); o = bpy.data.objects.new('c', c); sc.collection.objects.link(o); sc.camera = o; c.lens = lens; c.sensor_fit = 'HORIZONTAL'; c.sensor_width = 24; c.shift_y = shift; c.dof.use_dof = True; c.dof.aperture_fstop = fstop; o.rotation_mode = 'QUATERNION'
+    c = bpy.data.cameras.new('c'); o = bpy.data.objects.new('c', c); sc.collection.objects.link(o); sc.camera = o; c.lens = lens; c.sensor_fit = 'HORIZONTAL'; c.sensor_width = 24; c.shift_y = shift; c.dof.use_dof = True; c.dof.aperture_fstop = fstop * (2.4 if SOBE else 1); o.rotation_mode = 'QUATERNION'
     for f in range(-2, last + 3):
         t = max(keys[0][0], min(keys[-1][0], f / FPS)); i = max(k for k in range(len(keys) - 1) if keys[k][0] <= t); a, b = keys[i], keys[i + 1]; u = (t - a[0]) / (b[0] - a[0]); u = ease(u) if len(keys) == 2 else u
         if len(keys) > 2:   # Catmull-Rom entre os pontos, para a câmera não parar no meio.
@@ -106,7 +106,7 @@ for a in bpy.data.actions:
             for k in c.keyframe_points: k.interpolation = 'LINEAR'
 camera(S['cam'], n)
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .06; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 3; cy.diffuse_bounces = cy.glossy_bounces = cy.transmission_bounces = 2; cy.transparent_max_bounces = 6; cy.denoising_prefilter = 'FAST'; cy.use_light_tree = False; cy.caustics_reflective = cy.caustics_refractive = False
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .45; sc.render.use_persistent_data = True; sc.render.fps = FPS
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .2 if SOBE else .45; sc.render.use_persistent_data = True; sc.render.fps = FPS
 sc.render.resolution_x, sc.render.resolution_y = W, H; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = .75
 sc.render.image_settings.file_format = 'PNG'; sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ.get('FIOS', 4)); os.makedirs(f'{out}/{shot}', exist_ok=True)
 if shot == 'celular':

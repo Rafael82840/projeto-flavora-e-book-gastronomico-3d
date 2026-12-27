@@ -28,11 +28,23 @@ Para testar no celular pela mesma rede Wi-Fi: `npx vite preview --host --port 41
 
 `vendas/` é uma página estática pronta para hospedar, com preço de R$ 27,90. Abra `vendas/index.html` no navegador para ver.
 
-- **Ligar a venda:** no fim de `vendas/index.html`, preencha `CHECKOUT` com o link de pagamento e `VENDEDOR` com nome, CPF ou CNPJ e contato. Sem o link, a página mostra um aviso de prévia no lugar de fingir uma compra.
+- **Venda:** os botões abrem o checkout da Kiwify, definido em `CHECKOUT`, no fim de `vendas/index.html`, e levam junto a origem do anúncio (`utm_*`, `src`, `sck`). Falta preencher `VENDEDOR` com nome, CPF ou CNPJ e contato. Sem `CHECKOUT`, a página mostra um aviso de prévia no lugar de fingir uma compra.
 - **Atualizar as receitas da amostra:** `node tools/vendas.mjs` refaz `dados.js`, miniaturas e fontes a partir da base do aplicativo.
 - **Testar:** `npm run test:vendas`.
 
 O vídeo sai do próprio aplicativo, com `tools/gravar.mjs`, e a imagem da capa, de `tools/fotos/mesa.py`.
+
+## Divulgação
+
+`divulgacao/` guarda a capa do produto, o vídeo, o carrossel, os textos, os campos do Meta Ads e o calendário. Tudo é feito com os modelos 3D e a trilha do próprio livro:
+
+```bash
+node tools/fotos/exportar.mjs <base do vite> <glb>                                   # pratos em GLB
+python tools/fotos/filme3d.py <glb> <quadros>/final <cena> 0 200 648 1152 14         # cada cena, no Blender (bpy)
+node tools/divulgacao/som.mjs <base do vite> <som.wav>                               # música e efeitos
+node tools/divulgacao/filme.mjs <quadros> <saída> <916|45> <reels|anuncio> 0 463     # quadros com texto
+node tools/divulgacao/carrossel.mjs <fotos> <saída> <reels|anuncio>                  # nove telas
+```
 
 ## Publicar
 

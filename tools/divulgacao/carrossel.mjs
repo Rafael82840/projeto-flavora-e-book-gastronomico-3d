@@ -1,0 +1,11 @@
+/** Gera as telas do carrossel (1080x1350). uso: node tools/divulgacao/carrossel.mjs <pasta de fotos> <saída> <reels|anuncio> [telas] */
+import { createRequire } from 'node:module'; import { createServer } from 'node:http'; import { existsSync, mkdirSync, readFileSync } from 'node:fs'; import { join, resolve } from 'node:path';
+const { chromium } = createRequire(import.meta.url)('playwright'), [q, out, uso, telas = '1,2,3,4,5,6,7,8,9'] = process.argv.slice(2), TYPES = { html: 'text/html', js: 'text/javascript', woff2: 'font/woff2', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', json: 'application/json' };
+const s = createServer((r, w) => { const u = decodeURIComponent(r.url.split('?')[0]), p = u.startsWith('/_q/') ? join(resolve(q), u.slice(4)) : join(process.cwd(), u); if (u.includes('..') || !existsSync(p)) { w.writeHead(404); return w.end(); } w.writeHead(200, { 'content-type': TYPES[p.split('.').pop()] ?? 'text/plain' }); w.end(readFileSync(p)); }); await new Promise((r) => s.listen(0, r));
+const b = await chromium.launch(); mkdirSync(out, { recursive: true }); let erro = 0;
+await Promise.all(telas.split(',').map(async (n) => { const p = await b.newPage({ viewport: { width: 1080, height: 1350 } }); p.on('pageerror', (e) => { erro++; console.log(n, 'ERRO', e.message); });
+  await p.goto(`http://localhost:${s.address().port}/tools/divulgacao/carrossel.html?quadros=/_q&n=${n}&uso=${uso}`); await p.waitForFunction('window.pronto', null, { timeout: 20000 });
+  // Confere: tudo dentro das margens, letra de 32 px ou mais, até 25 palavras por tela.
+  const r = await p.evaluate(() => { const m = document.querySelector('main'), els = [...m.querySelectorAll('*')].filter((e) => e.childNodes.length && [...e.childNodes].some((c) => c.nodeType === 3 && c.data.trim())); return { palavras: m.innerText.trim().split(/\s+/).length, menor: Math.min(...els.map((e) => parseFloat(getComputedStyle(e).fontSize))), fora: els.filter((e) => { const b = e.getBoundingClientRect(); return b.left < 119 || b.right > 961 || b.top < 112 || b.bottom > 1238; }).map((e) => e.innerText) }; });
+  await p.screenshot({ path: `${out}/${String(n).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 93 }); console.log(n, JSON.stringify(r)); if (r.fora.length || r.menor < 32) erro++; await p.close(); }));
+await b.close(); s.close(); process.exit(erro ? 1 : 0);
