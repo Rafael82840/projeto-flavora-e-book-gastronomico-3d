@@ -33,11 +33,11 @@ const linhas = (ls, k, seco, max) => ls.map((t, i) => { const e = seco ? 1 : out
 window.quadro = async (n) => {
   const c = CENAS.find((x) => n >= x.ini && n < x.ini + x.n), k = n - c.ini, s = k / FPS; let h = '', y = f45 ? -130 : 0;
   if (c.id === 'fim') {
-    await img(fundo, `${F}/mesa.png`); tela.hidden = true; const u = k / c.n; cena.style.transform = `translateY(${f45 ? -250 : 0}px) scale(${1.16 - 0.11 * out(u * 1.15)}) rotate(${-2.4 * (1 - out(u * 1.1))}deg)`;
+    await img(fundo, `${F}/mesa.png`); tela.hidden = true; const u = k / c.n; cena.style.transformOrigin = '50% 0'; cena.style.transform = `translateY(${(f45 ? -165 : 0) - 30 * (1 - out(u * 1.1))}px) scale(${1.25 - 0.11 * out(u * 1.15)}) rotate(${-2.4 * (1 - out(u * 1.1))}deg)`;
     const a = (d) => { const e = out((k - d) / 9); return `style="opacity:${e};transform:translateY(${(1 - e) * 34}px)"`; };
     h = `<div class="fim"><svg viewBox="0 -3 672 106" fill="#fff6ec" ${a(0)}><path d="${BASE.logo}"/></svg><p ${a(8)}>30 receitas em 3D</p><p class="p" ${a(16)}>R$ 27,90</p><p class="c" ${a(32)}>${anuncio ? 'Toque em “Saiba mais”' : 'Link na bio'}</p></div>`;
   } else {
-    await img(fundo, `${F}/final/${c.id}/${pad(k)}.png`); tela.hidden = c.id !== 'celular'; if (c.id === 'celular' && f45) y = -330;
+    await img(fundo, `${F}/final/${c.id}/${pad(k)}.png`); tela.hidden = c.id !== 'celular'; if (c.id === 'celular' && f45) y = -215;
     cena.style.transform = `translateY(${y}px)`;
     if (c.id === 'celular') { await img(tela.firstElementChild, k < 40 ? `${F}/tela/a${pad(k, 3)}.jpg` : `${F}/tela/b${pad(k - 40, 3)}.jpg`); tela.style.transform = mat(390, 844, cantos[k].map(([a, b]) => [a * 1080, b * 1920])); }
     const t = c.textos?.find((x) => k >= x.de && k < x.ate);

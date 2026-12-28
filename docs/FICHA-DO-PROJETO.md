@@ -23,5 +23,5 @@
 | Preencher `VENDEDOR` no fim de `vendas/index.html`: nome, CPF ou CNPJ e contato | Dono do projeto |
 | Tornar o repositório privado antes de vender | Dono do projeto |
 | Fazer uma compra de teste e abrir o livro no celular | Dono do projeto |
-| Conectar o perfil e a conta de anúncios, criar o pixel (`divulgacao/META-ADS.md`) | Dono do projeto |
+| Ligar uma Página do Facebook à conta de anúncios (hoje não há nenhuma), conectar o Instagram e criar o pixel (`divulgacao/META-ADS.md`) | Dono do projeto |
 | Preparar as 30 receitas e registrar em `docs/VALIDACAO-PRATICA.md` | Dono do projeto |

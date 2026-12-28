@@ -1,6 +1,6 @@
 # FLAVORA no Meta Ads: tudo pronto para colar
 
-**Status: rascunho. Nada foi criado, ativado ou pago.** O conector Adspirer Social Ads está ligado à conta, mas ainda não foi usado. Os campos estão na ordem do Gerenciador de Anúncios.
+**Status: rascunho. Nada foi criado, ativado ou pago.** A conta de anúncios foi lida em 28/12/2026 pelo Adspirer Social Ads: conectada, sem campanhas, sem Página do Facebook ligada e sem pixel. Sem Página, a Meta não aceita nenhum anúncio. Os campos estão na ordem do Gerenciador de Anúncios.
 
 ## Antes de ativar
 
@@ -8,9 +8,11 @@
 - [ ] Endereço do livro na área de membros da Kiwify, para quem compra pelo celular
 - [ ] Nome, CPF ou CNPJ e contato de quem vende no rodapé da página
 - [ ] Repositório do GitHub privado (hoje qualquer pessoa baixa o livro de graça)
+- [ ] Página do Facebook ligada à conta de anúncios, e o Adspirer reconectado com a Página marcada
 - [ ] Pixel da Meta no produto da Kiwify e evento de teste recebido
 - [ ] Uma compra de teste, com acesso ao livro no celular
 - [ ] Vídeo ou carrossel já publicado no perfil
+- [x] Vídeo em 9:16 e 4:5 e carrossel de nove telas, dentro das margens seguras
 - [x] Mesmo nome, preço e imagem na página, no checkout e nos criativos
 - [x] Todos os botões da página levam ao checkout, com a origem do anúncio
 
