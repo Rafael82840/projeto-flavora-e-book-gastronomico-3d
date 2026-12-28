@@ -17,6 +17,11 @@ SHOTS = {
     'caprese': dict(id='salada-caprese', bg='#a4001c', n=36, lay={'*': (-.15, 1.0)}, pop={'-': 1.1}, cam=[(0, -114, 44, 5.2, .15), (1.65, -92, 60, 5.7, .08)]),
     'tacos': dict(id='tacos-de-feijao', bg='#d99a13', n=40, lay={'baked-tcorn': (-.6, .25), 'feijao-preto': (-.15, .6), 'tomate-cubo': (.25, .6), 'cebola-roxa-cubo': (.55, .4), 'abacate': (.8, .25), 'coentro': (.9, .25), 'limao-gomo': (.9, .2)}, cam=[(0, -58, 25, 4.9, .32), (1.65, -78, 36, 5.7, .18)]),
     'pico': dict(id='pico-de-gallo', bg='#0f6f7c', n=38, lay={'tomate-cubo': (-.45, 1.0), 'cebola-cubo': (-.05, .7), 'pimentao-verde-cubo': (.15, .6), 'erva-picada': (.45, .5), 'coentro': (1.0, .1), 'limao-gomo': (.9, .1)}, cam=[(0, -116, 27, 4.7, .38), (1.6, -94, 42, 5.5, .2)]),
+    # Prato pronto e parado, para carrossel e post: só o quadro 1 (a guacamole usa o 0 na capa).
+    'omelete': dict(id='omelete-francesa', bg='#0f6f7c', n=2, lay={}, cam=[(0, -96, 34, 5.7, .15), (1, -96, 34, 5.7, .15)]),
+    'tapioca': dict(id='tapioca-com-queijo', bg='#6a2a78', n=2, lay={}, cam=[(0, -96, 36, 5.7, .15), (1, -96, 36, 5.7, .15)]),
+    'guacamole': dict(id='guacamole', bg='#a4001c', n=2, lay={}, cam=[(0, -70, 26, 7.6, .3), (1 / 24, -96, 36, 8.6, .2)]),
+    'quesadilla': dict(id='quesadilla', bg='#3f6b2a', n=2, lay={}, cam=[(0, -96, 36, 5.7, .15), (1, -96, 36, 5.7, .15)]),
     'celular': dict(lay={}, bg='#a4001c', n=80, cam=[(0, -114, 13, 7.6, 2.12), (1.3, -99, 9, 6.7, 2.24), (3.3, -88, 6, 6.3, 2.28)]),
 }
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; random.seed(7)
@@ -68,7 +73,7 @@ def stage(color, world=.3):
     nt = w.node_tree; cam_ = nt.nodes.new('ShaderNodeBackground'); cam_.inputs[0].default_value = [c[k] * .12 for k in range(3)] + [1]; mx = nt.nodes.new('ShaderNodeMixShader'); lp = nt.nodes.new('ShaderNodeLightPath'); o = nt.nodes['World Output']
     nt.links.new(lp.outputs['Is Camera Ray'], mx.inputs[0]); nt.links.new(bg.outputs[0], mx.inputs[1]); nt.links.new(cam_.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], o.inputs['Surface'])
 
-S = SHOTS[shot]; n = S['n']; stage(S['bg'])
+S = SHOTS[shot]; n = S['n']; stage(os.environ.get('FUNDO') or S['bg'])   # FUNDO troca a cor quando o texto do carrossel pede mais contraste
 area((-3.6, 2.6, 3.8), (0, 0, .25), (2.2, 2.2), 420, lin('#ffeed6')); area((3.6, 2.4, 2.2), (0, 0, .3), (.8, 2.8), 190, lin('#ffd9b0')); area((1.5, -4.8, 3.4), (0, 0, .25), (3.5, 2), 46, lin('#ffffff'))
 ms = load(S['id']) if 'id' in S else []; groups = {}
 for o in ms: groups.setdefault(o.name.split('.')[0], []).append(o)

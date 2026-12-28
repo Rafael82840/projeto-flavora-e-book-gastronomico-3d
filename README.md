@@ -31,6 +31,7 @@ Para testar no celular pela mesma rede Wi-Fi: `npx vite preview --host --port 41
 - **Venda:** os botões abrem o checkout da Kiwify, definido em `CHECKOUT`, no fim de `vendas/index.html`, e levam junto a origem do anúncio (`utm_*`, `src`, `sck`). Falta preencher `VENDEDOR` com nome, CPF ou CNPJ e contato. Sem `CHECKOUT`, a página mostra um aviso de prévia no lugar de fingir uma compra.
 - **Atualizar as receitas da amostra:** `node tools/vendas.mjs` refaz `dados.js`, miniaturas e fontes a partir da base do aplicativo.
 - **Testar:** `npm run test:vendas`.
+- **Hospedar:** `npm run site` cria `entrega/flavora-site.zip`, com a página na raiz e o livro em uma pasta de nome sorteado, fora dos buscadores. O nome fica em `entrega/pasta-do-livro.txt` e não vai para o Git. A pasta não tem senha: quem receber o endereço abre o livro. Com o endereço definido, rode `node tools/site.mjs https://seu-endereco` para o link compartilhado mostrar imagem. Confira com `npm run test:site`.
 
 O vídeo sai do próprio aplicativo, com `tools/gravar.mjs`, e a imagem da capa, de `tools/fotos/mesa.py`.
 
@@ -43,7 +44,7 @@ node tools/fotos/exportar.mjs <base do vite> <glb>                              
 python tools/fotos/filme3d.py <glb> <quadros>/final <cena> 0 200 648 1152 14         # cada cena, no Blender (bpy)
 node tools/divulgacao/som.mjs <base do vite> <som.wav>                               # música e efeitos
 node tools/divulgacao/filme.mjs <quadros> <saída> <916|45> <reels|anuncio> 0 463     # quadros com texto
-node tools/divulgacao/carrossel.mjs <fotos> <saída> <reels|anuncio>                  # nove telas
+node tools/divulgacao/carrossel.mjs <fotos> <saída> <reels|anuncio> [telas] [tomate|rapido|posts]   # telas e posts
 ```
 
 ## Publicar

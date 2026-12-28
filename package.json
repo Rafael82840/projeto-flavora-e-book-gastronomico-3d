@@ -12,7 +12,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "node tests/e2e/run.mjs",
-    "test:vendas": "node tests/e2e/vendas.mjs"
+    "test:vendas": "node tests/e2e/vendas.mjs",
+    "site": "npm run build && node tools/site.mjs",
+    "test:site": "node tests/e2e/site.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

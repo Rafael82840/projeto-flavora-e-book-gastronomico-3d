@@ -4,7 +4,7 @@
 
 ## Antes de ativar
 
-- [ ] Página de vendas e livro em um endereço público (falta permissão no Cloudflare)
+- [ ] Página de vendas e livro em um endereço público (pacote pronto: `npm run site`; falta enviar para a hospedagem)
 - [ ] Endereço do livro na área de membros da Kiwify, para quem compra pelo celular
 - [ ] Nome, CPF ou CNPJ e contato de quem vende no rodapé da página
 - [ ] Repositório do GitHub privado (hoje qualquer pessoa baixa o livro de graça)
@@ -20,13 +20,13 @@
 
 | Campo | Valor |
 |---|---|
-| Nome | FLAVORA_TRAFEGO_2026-12-31 |
+| Nome | FLAVORA_TRAFEGO_2027-01-07 |
 | Objetivo | Tráfego |
 | Categoria especial | Nenhuma |
 | Orçamento | Total do conjunto: **R$ 43,00** |
 | Cobrança estimada com impostos | R$ 48,22 (43,00 × 1,1215) |
-| Início | Quinta, 31/12/2026, 8h |
-| Fim | Domingo, 03/01/2027, 22h |
+| Início | Quinta, 07/01/2027, 8h |
+| Fim | Domingo, 10/01/2027, 22h |
 
 Com pixel testado na página, otimize para "Visualizações da página de destino". Sem pixel na página, use "Cliques no link". O objetivo Vendas fica para depois das primeiras compras registradas.
 
@@ -56,8 +56,8 @@ Arquivos: pasta `carrossel-anuncio`, 9 cartões em 4:5
 | Descrição | 30 receitas em 3D, R$ 27,90 |
 | Botão | Saiba mais |
 | URL do site | [CONFIRMAR: endereço público da página de vendas] |
-| Parâmetros do vídeo | `utm_source=meta&utm_medium=pago&utm_campaign=flavora_2026-12-31&utm_content=VIDEO_V1` |
-| Parâmetros do carrossel | `utm_source=meta&utm_medium=pago&utm_campaign=flavora_2026-12-31&utm_content=CARROSSEL_V1` |
+| Parâmetros do vídeo | `utm_source=meta&utm_medium=pago&utm_campaign=flavora_2027-01-07&utm_content=VIDEO_V1` |
+| Parâmetros do carrossel | `utm_source=meta&utm_medium=pago&utm_campaign=flavora_2027-01-07&utm_content=CARROSSEL_V1` |
 
 Se a Meta pedir telefone, use o que você informou na conversa. Ele não fica salvo aqui porque o repositório é público. Senha, código e cartão são só com você.
 

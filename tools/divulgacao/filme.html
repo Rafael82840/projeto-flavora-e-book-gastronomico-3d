@@ -44,6 +44,8 @@ window.quadro = async (n) => {
     if (t) h = `<div class="tx">${linhas(t.t, k - t.de, t.de === 0 && c.ini === 0, c.id === 'celular' ? 118 : 170)}</div>`;
     else if (c.prato) { const p = k - (c.pratoDe ?? 0), e = out((p - 4) / 8); h = `<div class="tx">${linhas(c.prato[1].split('|'), p, false, 136)}<div class="m" style="opacity:${e};transform:translateY(${(1 - e) * 30}px)"><b>${c.prato[2]}</b><span>${c.prato[0]} de 6</span></div></div>`; }
   }
+  // Fundo laranja claro: o topo escurece mais, para o texto manter contraste.
+  document.querySelector('#som').style.background = c.id === 'tacos' ? 'linear-gradient(rgba(44,14,0,.8),rgba(44,14,0,.62) 24%,transparent 44%)' : '';
   T.innerHTML = h; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 };
 window.pronto = true;

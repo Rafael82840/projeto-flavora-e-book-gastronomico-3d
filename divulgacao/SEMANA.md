@@ -1,24 +1,38 @@
-# Semana de 28/12/2026 a 03/01/2027
+# Semana da FLAVORA: 04 a 10/01/2027
 
-Meta da semana: página no ar, uma compra de teste concluída e a primeira campanha medida.
+**Status: proposta, aguardando ok.** Nada foi agendado. De 28/12 a 03/01 o perfil já está ocupado com outro produto, e a regra da agência é um produto por vez.
 
-| Dia | O que sai | Quem faz | Depende de |
-|---|---|---|---|
-| Seg 28 | Página e livro em endereço público, rodapé com dados de quem vende, repositório privado | TI, Web Designer | Você |
-| Ter 29 | Compra de teste no celular. Depois, o vídeo "Sobrou tomate" no perfil | Comercial, Editor de vídeo, Social Media | Endereço público e perfil conectado |
-| Qua 30 | Carrossel "6 pratos para hoje" no perfil. Campanha criada e **pausada** | Designer de carrossel, Gestor de tráfego | Conta de anúncios e pixel |
-| Qui 31 | Campanha ativada às 8h, com seu ok na hora | Diretor, Gestor de tráfego | Seu ok |
-| Sex 1 | Leitura de gasto, cliques e vendas. Resposta a comentários | Gestor de tráfego, Comercial | |
-| Sáb 2 | Mesma leitura. Nada é alterado | Gestor de tráfego | |
-| Dom 3 | Campanha termina às 22h. Relatório e escolha da peça que fica | Estrategista, Diretor | |
+Meta: 7 publicações no ar, campanha de R$ 43 medida até domingo. Para empatar o anúncio são precisas 3 vendas. Venda não é promessa, é o número a acompanhar.
 
-## Pautas para a semana seguinte (a produzir)
+## Bastidores, de 28/12 a 03/01
 
-| Gancho | Formato | O que mostra |
+| Até | O que precisa estar pronto | Quem faz |
 |---|---|---|
-| Sua geladeira tem tomate? O jantar já começou | Reels | Geladeira do livro abrindo e as receitas que aparecem |
-| Sobrou da ceia? Abra a geladeira antes do mercado | Carrossel | Quatro receitas com o que costuma sobrar |
-| 6 países, 30 pratos, uma mesa só | Reels | Viagem pelo globo do livro |
+| Ter 29 | Página e livro em endereço público, com `flavora-site.zip` | Você, com o passo a passo do TI |
+| Qua 30 | Nome, CPF ou CNPJ e contato no rodapé. Repositório privado | Você envia, TI coloca |
+| Qui 31 | Compra de teste e livro aberto no celular | Você |
+| Sáb 2 | Página do Facebook ligada à conta de anúncios e pixel no produto | Você, com o Gestor de tráfego |
+| Dom 3 | Conferência final. Se algo falhar, a campanha não sobe | Diretor |
+
+## Publicações
+
+| Dia | Formato | Gancho | Nota | Arquivos | Status |
+|---|---|---|---|---|---|
+| Seg 4 | Carrossel que ensina | Chegou tarde? 5 pratos rápidos | 79 | `carrossel-rapido/`, `legenda-carrossel-rapido.txt` | Pronto |
+| Ter 5 | Reels de alcance | Sobrou tomate na sua geladeira? 6 pratos antes de estragar | 84,4 | `video-reels-9x16.mp4`, `legenda-video.txt` | Pronto |
+| Qua 6 | Post de confiança | Não compre este livro se você quer foto real de comida | 81,4 | `posts/confianca.jpg`, `legenda-post-confianca.txt` | Pronto |
+| Qui 7 | Reels de venda | Por R$ 27,90, o que você leva? | 81,4 | `roteiro-reels-venda.txt`, `legenda-reels-venda.txt` | Falta gravar |
+| Sex 8 | Carrossel de desejo | Sobrou tomate? 6 pratos para hoje | 79 | `carrossel/`, `legenda-carrossel.txt` | Pronto |
+| Sáb 9 | Reels de conexão | Você come sempre a mesma coisa? 6 países, 30 pratos | 80,8 | `roteiro-reels-paises.txt`, `legenda-reels-paises.txt` | Falta gravar |
+| Dom 10 | Post de conversa | Qual destes 3 pratos você faria hoje? | 81,4 | `posts/conversa.jpg`, `legenda-post-conversa.txt` | Pronto |
+
+A nota mede a clareza do gancho. Não prevê visualização nem venda.
+
+Todas as legendas dizem "link na bio". Antes de segunda, 04/01, a bio precisa apontar para a página da FLAVORA.
+
+## Anúncio
+
+Quinta 07/01, 8h, a domingo 10/01, 22h. Verba total de R$ 43 (R$ 48,22 com impostos). Campos em `META-ADS.md`. Só sobe com o seu ok na hora.
 
 ## Respostas prontas
 

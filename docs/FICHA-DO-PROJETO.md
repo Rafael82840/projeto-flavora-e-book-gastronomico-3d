@@ -13,13 +13,15 @@
 | 27/12/2026 | Produto criado na Kiwify, com checkout `https://pay.kiwify.com.br/ZUYUQPv`, garantia de 7 dias e área de membros | Pedido do dono do projeto |
 | 27/12/2026 | O comprador recebe `flavora.zip` na área de membros | A Kiwify não aceita HTML solto. No celular, o livro ainda precisa de um endereço público |
 | 27/12/2026 | Tema da divulgação: "Sobrou tomate na sua geladeira? 6 pratos antes de estragar" | Gancho com nota 84,4 na conferência da agência |
+| 28/12/2026 | Proposta: divulgação de 04 a 10/01/2027, anúncio de 07 a 10/01 | O perfil está ocupado com outro produto até 03/01. Aguarda ok do dono do projeto |
+| 28/12/2026 | O site sai em um ZIP, com o livro em pasta de nome sorteado e fora dos buscadores | Funciona em qualquer hospedagem. Quem tiver o endereço abre o livro: não há senha |
 | 26/12/2026 | A página diz que as receitas ainda não foram testadas e que as imagens são ilustrações | É o estado real do livro |
 
 ## Pendências
 
 | Tarefa | Responsável |
 | --- | --- |
-| Hospedar a página de vendas e o livro em endereço público e colocar o endereço na aula "Abrir o FLAVORA" | TI, depois da permissão no Cloudflare |
+| Hospedar a página de vendas e o livro em endereço público e colocar o endereço na aula "Abrir o FLAVORA" | Dono do projeto envia o ZIP; TI confere e liga os endereços |
 | Preencher `VENDEDOR` no fim de `vendas/index.html`: nome, CPF ou CNPJ e contato | Dono do projeto |
 | Tornar o repositório privado antes de vender | Dono do projeto |
 | Fazer uma compra de teste e abrir o livro no celular | Dono do projeto |

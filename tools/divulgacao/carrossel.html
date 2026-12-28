@@ -11,23 +11,39 @@ main{position:absolute;inset:120px}h1,h2{font-family:'Bodoni Moda';font-weight:7
 .pe{position:absolute;left:0;right:0;bottom:0;font-size:44px;font-weight:600}
 .venda{text-align:left}.venda svg{width:700px;display:block}.venda p{font-size:46px;font-weight:600;margin-top:20px}.venda div{display:flex;gap:24px;align-items:baseline}.venda div p{margin-top:16px;white-space:nowrap;font-size:38px}.venda .p{font-family:'Bodoni Moda';font-weight:700;font-size:92px!important;line-height:1;color:#ffc834}
 #tela{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden;border-radius:49px}#tela img{width:390px;height:844px;display:block}
+.posto{display:flex;flex-direction:column}.posto ol{list-style:none;padding:0;margin-top:44px}.posto li{padding:26px 0;border-top:2px solid rgba(255,246,236,.32)}.posto li b{display:block;font-size:50px;font-weight:600;line-height:1.15}.posto li span{display:block;font-size:40px;line-height:1.25;margin-top:8px}.posto .sim{margin-top:auto;font-size:46px;font-weight:600;line-height:1.2;color:#ffc834}
+.faixa{position:absolute;left:0;width:1080px;height:324px;overflow:hidden}.faixa img{position:absolute;width:900px;height:900px;left:360px;top:-330px;object-fit:cover}.faixa i{position:absolute;inset:0;background:var(--v)}
+.voto{position:absolute;left:0;font-size:46px;font-weight:600;line-height:1.1}.voto b{display:block;font-family:'Bodoni Moda';font-size:120px;line-height:1;color:#ffc834}.voto small{display:block;font-size:40px;font-weight:500;margin-top:6px}
 </style><body></body><script src="../../vendas/dados.js"></script>
 <script type="module">
 const Q = new URLSearchParams(location.search), F = Q.get('quadros'), n = +Q.get('n'), anuncio = Q.get('uso') === 'anuncio', B = document.body, foto = (c, k) => `${F}/f/${c}/${String(k).padStart(4, '0')}.png`;
-// Prato: cena, quadro, nome, tempo total, o que entra além do tomate (conferido com src/recipes).
-export const PRATOS = [
+// Prato: cena, quadro, nome, tempo total, o que entra (na série do tomate, além dele; conferido com src/recipes).
+const SERIES = { tomate: { capa: ['grega', 14, ['Sobrou tomate?', '6 pratos para hoje']], salve: ['Salve para o', 'próximo tomate'], pratos: [
   ['grega', 101, 'Salada grega', '15 min', 'Com pepino, pimentão, cebola roxa, azeitona e feta.', 'salada-grega'],
   ['espaguete', 26, 'Espaguete|ao pomodoro', '40 min', 'Com alho, manjericão e parmesão.', 'espaguete-ao-pomodoro'],
   ['bruschetta', 25, 'Bruschetta', '30 min', 'Com pão rústico, alho e manjericão.', 'bruschetta'],
   ['caprese', 14, 'Salada caprese', '30 min', 'Com muçarela de búfala e manjericão.', 'salada-caprese'],
   ['tacos', 22, 'Tacos de feijão', '30 min', 'Com tortilha de milho, feijão-preto, abacate e feta.', 'tacos-de-feijao'],
   ['pico', 19, 'Pico de gallo', '30 min', 'Com cebola, coentro, limão e pimenta jalapeño.', 'pico-de-gallo'],
-];
+] }, rapido: { capa: ['guacamole', 0, ['Chegou tarde?', '5 pratos rápidos']], salve: ['Salve para a', 'próxima correria'], pratos: [
+  ['omelete', 1, 'Omelete francesa', '6 min', 'Com ovo, manteiga e cebolinha.', 'omelete-francesa'],
+  ['tapioca', 1, 'Tapioca|com queijo', '15 min', 'Com goma de tapioca, queijo coalho e manteiga.', 'tapioca-com-queijo'],
+  ['guacamole', 1, 'Guacamole', '15 min', 'Com abacate, tomate, coentro e limão.', 'guacamole'],
+  ['grega', 101, 'Salada grega', '15 min', 'Com tomate, pepino, azeitona e feta.', 'salada-grega'],
+  ['quesadilla', 1, 'Quesadilla', '20 min', 'Com tortilha de trigo, muçarela, jalapeño e coentro.', 'quesadilla'],
+] } };
+const SE = SERIES[Q.get('serie')] || SERIES.tomate, PRATOS = SE.pratos, N = PRATOS.length;
 await Promise.all(['700 100px "Bodoni Moda"', '600 50px "Instrument Sans"'].map((x) => document.fonts.load(x)));
+/** Posts de uma imagem: 1 = para quem não é (confiança), 2 = qual você faria (conversa). */
+const NAO = [['Você quer foto real de comida', 'As imagens são ilustrações em 3D.'], ['Você conta calorias', 'O livro não traz esse número.'], ['Você só faz receita já testada', 'As nossas ainda não foram testadas.']];
+const VOTO = [['acai-com-frutas', 'Açaí|com frutas', '10 min', '#4c1d5c'], ['espaguete-ao-pomodoro', 'Espaguete|ao pomodoro', '40 min', '#7c2d12'], ['yakisoba-de-legumes', 'Yakisoba|de legumes', '35 min', '#14323c']];
 const med = document.createElement('canvas').getContext('2d'), cabe = (t, max) => { med.font = '700 100px "Bodoni Moda"'; return Math.min(max, (100 * 836) / med.measureText(t).width); }, tit = (ls, max, tag = 'h2', cl = '') => `<${tag} class="${cl}">${ls.map((t) => `<span style="font-size:${cabe(t, max)}px">${t}</span>`).join('')}</${tag}>`;
-if (n === 1) B.innerHTML = `<img class="bg" src="${foto('grega', 14)}"><div class="veu"></div><main>${tit(['Sobrou tomate?', '6 pratos para hoje'], 170, 'h1', 'capa')}</main>`;
-else if (n <= 7) { const p = PRATOS[n - 2]; B.innerHTML = `<img class="bg" src="${foto(p[0], p[1])}"><div class="veu"></div><main>${tit(p[2].split('|'), 124)}<p class="dado"><b>${p[3]}</b><span>${n - 1} de 6</span></p><p class="com">${p[4]}</p></main>`; }
-else if (n === 8) B.innerHTML = `<main>${tit(['Salve para o', 'próximo tomate'], 128)}<ul class="lista">${PRATOS.map((p) => `<li><img src="../../vendas/img/${p[5]}.webp"><span>${p[2].replace('|', ' ')}</span><b>${p[3]}</b></li>`).join('')}</ul></main>`;
+if (Q.get('serie') === 'posts') B.innerHTML = n === 1
+  ? `<main class="posto">${tit(['Não compre', 'este livro se:'], 150)}<ol>${NAO.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol><p class="sim">Compre se quer cozinhar com o que já tem em casa.</p></main>`
+  : `<main style="z-index:2">${tit(['Qual você faz hoje?'], 124)}${VOTO.map(([, a, t], k) => `<div class="voto" style="top:${166 + k * 324}px"><b>${k + 1}</b>${a.replace('|', '<br>')}<small>${t}</small></div>`).join('')}</main>${VOTO.map(([f, , , c], k) => `<div class="faixa" style="top:${270 + k * 324}px;background:${c}"><img src="../../src/assets/fotos/${f}.webp"><i style="--v:linear-gradient(90deg,${c} 34%,${c}00 62%)"></i></div>`).join('')}`;
+else if (n === 1) B.innerHTML = `<img class="bg" src="${foto(SE.capa[0], SE.capa[1])}"><div class="veu"></div><main>${tit(SE.capa[2], 170, 'h1', 'capa')}</main>`;
+else if (n <= N + 1) { const p = PRATOS[n - 2]; B.innerHTML = `<img class="bg" src="${foto(p[0], p[1])}"><div class="veu"></div><main>${tit(p[2].split('|'), 124)}<p class="dado"><b>${p[3]}</b><span>${n - 1} de ${N}</span></p><p class="com">${p[4]}</p></main>`; }
+else if (n === N + 2) B.innerHTML = `<main>${tit(SE.salve, 128)}<ul class="lista">${PRATOS.map((p) => `<li><img src="../../vendas/img/${p[5]}.webp"><span>${p[2].replace('|', ' ')}</span><b>${p[3]}</b></li>`).join('')}</ul></main>`;
 else { const c = (await (await fetch(`${F}/f/celular/tela.json`)).json())[78].map(([a, b]) => [a * 1080, b * 1350]);
   B.innerHTML = `<img class="bg" src="${foto('celular', 78)}"><div id="tela"><img src="${F}/lista.jpg"></div><div class="veu"></div><main class="venda"><svg viewBox="0 -3 672 106" fill="#fff6ec"><path d="${BASE.logo}"/></svg><p>30 receitas em 3D com o que você tem</p><div><p class="p">R$ 27,90</p><p>${anuncio ? 'Toque em “Saiba mais”' : 'Link na bio'}</p></div></main>`;
   const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = c, w = 390, h = 844, dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, d = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / d, k = (dx1 * sy - sx * dy1) / d;
