@@ -1,0 +1,64 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>vídeos da semana</title>
+<style>
+@font-face{font-family:'Bodoni Moda';font-weight:400 900;src:url(../../vendas/fontes/bodoni-moda.woff2)}
+@font-face{font-family:'Instrument Sans';font-weight:400 700;src:url(../../vendas/fontes/instrument-sans.woff2)}
+*{margin:0;box-sizing:border-box}html,body{background:#000}
+#q{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff6ec;font-family:'Instrument Sans';background:#a4001c}#q.f45{height:1350px}
+#cena{position:absolute;inset:0 0 auto;width:1080px;height:1920px;transform-origin:50% 60%}#cena[hidden],#mos[hidden]{display:none}
+#cena img.fundo{position:absolute;width:1080px;height:1920px}
+#tela{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden;border-radius:49px}#tela img{width:390px;height:844px;display:block}
+#tela::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.13),transparent 32%);border-radius:inherit}
+#mos{position:absolute;left:-190px;top:-260px;width:1460px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;transform-origin:50% 50%}#mos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:34px;display:block}
+#som{position:absolute;inset:0}
+.tx{position:absolute;left:80px;right:80px;top:250px}.f45 .tx{top:120px}
+.l{display:block;white-space:nowrap;width:max-content;font-family:'Bodoni Moda';font-weight:700;line-height:1.02;padding-bottom:.08em;text-shadow:0 .02em .18em rgba(20,2,4,.38)}
+.m{display:flex;gap:36px;font-size:52px;font-weight:600;margin-top:14px;text-shadow:0 2px 14px rgba(20,2,4,.5);white-space:nowrap}.m b{color:#ffc834;font-weight:600}
+.fim{position:absolute;left:80px;right:80px;top:250px;text-align:center}.fim svg{width:860px;display:block;margin:0 auto;filter:drop-shadow(0 3px 18px rgba(20,2,4,.45))}
+.fim p{font-size:52px;font-weight:600;margin-top:26px;text-shadow:0 2px 14px rgba(20,2,4,.5)}.fim .p{font-family:'Bodoni Moda';font-weight:700;font-size:112px;line-height:1;color:#ffc834;margin-top:20px}.fim .c{font-size:58px;margin-top:18px}
+.posto{position:absolute;left:80px;right:80px;top:250px}.posto li{list-style:none;padding:24px 0;border-top:2px solid rgba(255,246,236,.32)}.posto ol{padding:0;margin-top:40px}.posto li b{display:block;font-size:54px;font-weight:600;line-height:1.15}.posto li span{display:block;font-size:44px;line-height:1.25;margin-top:8px}.posto .sim{font-size:54px;font-weight:600;line-height:1.2;color:#ffc834;margin-top:34px;padding-right:60px}
+.faixa{position:absolute;left:0;width:1080px;height:303px;overflow:hidden}.faixa.f2{height:820px}.faixa.f2 img{width:1230px;height:1230px;left:60px;top:-150px}.faixa img{position:absolute;width:940px;height:940px;left:330px;top:-330px;object-fit:cover}.faixa i{position:absolute;inset:0}
+.voto{position:absolute;left:80px;font-size:50px;font-weight:600;line-height:1.1}.voto b{display:inline-block;font-family:'Bodoni Moda';font-size:124px;line-height:.98;color:#ffc834;transform-origin:20% 60%}.voto div small{display:block;font-size:42px;font-weight:500;margin-top:6px}
+</style>
+<div id="q"><div id="cena"><img class="fundo" alt=""><div id="tela" hidden><img alt=""></div></div><div id="mos" hidden></div><div id="som"></div><div id="t"></div></div>
+<script src="../../vendas/dados.js"></script>
+<script type="module">
+import { FPS, NAO, PEDE, SIM, VIDEOS, VOTO } from './series.js';
+const Q = new URLSearchParams(location.search), F = Q.get('quadros'), V = VIDEOS[Q.get('video')], f45 = V.f === '45', $ = (x) => document.querySelector(x), q = $('#q'), cena = $('#cena'), fundo = $('.fundo'), tela = $('#tela'), mos = $('#mos'), som = $('#som'), T = $('#t');
+if (f45) q.className = 'f45';
+await Promise.all(['700 100px "Bodoni Moda"', '600 50px "Instrument Sans"', '500 50px "Instrument Sans"'].map((x) => document.fonts.load(x)));
+const cantos = await (await fetch(`${F}/final/celular/tela.json`)).json(), pad = (n, k = 4) => String(n).padStart(k, '0'), foto = (id) => `../../src/assets/fotos/${id}.webp`;
+const out = (x) => 1 - (1 - Math.min(1, Math.max(0, x))) ** 3, med = document.createElement('canvas').getContext('2d');
+const cabe = (t, max) => { med.font = '700 100px "Bodoni Moda"'; return Math.min(max, (100 * 908) / med.measureText(t).width); };
+/** Homografia do retângulo w x h para quatro cantos (sentido horário desde o alto à esquerda). */
+const mat = (w, h, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) => { const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, d = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / d, k = (dx1 * sy - sx * dy1) / d; return `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1].join()})`; };
+const img = (el, src) => new Promise((r, no) => { if (el.dataset.s === src) return r(); el.dataset.s = src; el.onload = () => el.decode().then(r, r); el.onerror = () => no(Error('faltou ' + src)); el.src = src; });
+const IDS = Object.keys(Object.fromEntries(VOTO.map((x) => [x[0], 1]))), TODAS = (await (await fetch(`${F}/fotos.json`)).json());
+const linhas = (ls, k, seco, max) => ls.map((t, i) => { const e = seco ? 1 : out((k - i * 2) / 8); return `<span class="l" style="font-size:${cabe(t, max)}px;opacity:${Math.min(1, e * 1.6)};transform:translateY(${(1 - e) * 46}px)">${t}</span>`; }).join('');
+const sobe = (e, d = 34) => `opacity:${e};transform:translateY(${(1 - e) * d}px)`;
+const VEU = { prato: 'linear-gradient(rgba(14,4,10,.66),rgba(14,4,10,.36) 25%,transparent 42%)', escuro: 'linear-gradient(rgba(14,4,10,.84),rgba(14,4,10,.7) 28%,rgba(14,4,10,.12) 46%,transparent)', tacos: 'linear-gradient(rgba(44,14,0,.8),rgba(44,14,0,.62) 24%,transparent 44%)' };
+let mosaico = ''; const ULT = (s) => (s.endsWith('-v') ? 30 : { grega: 111, espaguete: 47, bruschetta: 39, caprese: 31, tacos: 39, pico: 31 }[s]);
+window.quadro = async (n) => {
+  const c = V.cenas.find((x) => n >= x.ini && n < x.ini + x.n), k = n - c.ini, u = k / c.n; let h = '', veu = VEU.prato;
+  cena.hidden = !!(c.mosaico || c.posto || c.voto); mos.hidden = !c.mosaico; tela.hidden = !c.tel; cena.style.transformOrigin = '50% 60%';
+  if (c.fim || c.posto) {
+    await img(fundo, `${F}/mesa.png`); cena.hidden = false; cena.style.transformOrigin = '50% 0';
+    if (c.fim) { cena.style.transform = `translateY(${-30 * (1 - out(u * 1.1))}px) scale(${1.25 - 0.11 * out(u * 1.15)}) rotate(${-2.4 * (1 - out(u * 1.1))}deg)`; const a = (d) => `style="${sobe(out((k - d) / 9))}"`; h = `<div class="fim"><svg viewBox="0 -3 672 106" fill="#fff6ec" ${a(0)}><path d="${BASE.logo}"/></svg><p ${a(8)}>30 receitas em 3D</p><p class="p" ${a(16)}>R$ 27,90</p><p class="c" ${a(32)}>Link na bio</p></div>`; veu = 'linear-gradient(rgba(20,2,4,.62),rgba(20,2,4,.3) 24%,transparent 40%)'; }
+    else { cena.style.transform = `translateY(${430 - 60 * u}px) scale(${1.12 + 0.05 * u})`; veu = 'linear-gradient(#a4001c 0 62%,rgba(164,0,28,.86) 70%,rgba(164,0,28,.1) 84%,transparent)'; h = `<div class="posto">${linhas(['Não compre', 'este livro se:'], k, true, 168)}<ol>${NAO.map(([a, b, d]) => `<li style="${sobe(out((k - d) / 9))}"><b>${a}</b><span>${b}</span></li>`).join('')}</ol><p class="sim" style="${sobe(out((k - SIM) / 9))}">Compre se quer cozinhar com o que já tem em casa.</p></div>`; }
+  } else if (c.voto) {
+    veu = 'none'; h = `<div class="tx">${linhas(k < PEDE ? ['Qual destes 3 pratos', 'você faria hoje?'] : ['Comente aqui:', '1, 2 ou 3'], k - (k < PEDE ? 0 : PEDE), k < PEDE, 96)}</div>${VOTO.map(([f, a, t, cor, d], i) => { const e = i ? out((k - d) / 11) : 1, p = Math.max(0, 1 - Math.abs(k - PEDE - 8 - i * 14) / 7), top = 494 + i * 317; return `<div class="faixa f${i}" style="top:${top}px;background:${cor};transform:translateX(${(1 - e) * 1080}px)"><img src="${foto(f)}" style="transform:scale(${1 + 0.0009 * k}) rotate(${0.035 * k}deg)"><i style="background:linear-gradient(90deg,${cor} 32%,${cor}00 60%)"></i><div class="voto" style="top:10px"><b style="transform:scale(${1 + 0.24 * p})">${i + 1}</b><div>${a.replace('|', '<br>')}<small>${t}</small></div></div></div>`; }).join('')}`;
+  } else if (c.mosaico) {
+    if (mosaico !== c.mosaico) { mosaico = c.mosaico; const l = c.mosaico === 'todos' ? TODAS : Array(30).fill('arroz-feijao-vinagrete'); mos.innerHTML = l.concat(l.slice(0, 2)).map((x) => `<img src="${foto(x)}">`).join(''); await Promise.all([...mos.children].map((i) => i.decode())); }
+    mos.style.transform = `rotate(-7deg) translateY(${-60 - 190 * u}px)`; veu = VEU.escuro;
+  } else {
+    const s = c.seq ?? 'celular', f = Math.min(c.seq ? ULT(s) : 80, (c.de ?? 0) + k); await img(fundo, `${F}/final/${s}/${pad(f)}.png`);
+    const y = f45 ? (s === 'grega' ? -130 : -150) : 0; cena.style.transform = `translateY(${y}px) scale(${c.seq ? 1 + 0.03 * u : 1})`; if (s === 'tacos') veu = VEU.tacos;
+    if (c.tel) { const i = { gel: () => `tela/${k < 26 ? `a${pad(k + 12, 3)}` : `b${pad(Math.min(39, k - 26), 3)}`}`, coz: () => `tel/coz${k < 14 ? 0 : 1 + Math.min(2, Math.floor((k - 14) / FPS))}`, com: () => `tel/com${k < 12 ? 0 : Math.min(3, 1 + Math.floor((k - 12) / 10))}`, via: () => `tel/via${pad(Math.min(43, k), 2)}` }[c.tel](); await img(tela.firstElementChild, `${F}/${i}.jpg`); tela.style.transform = mat(390, 844, cantos[f].map(([a, b]) => [a * 1080, b * 1920])); }
+  }
+  const t = c.textos?.[0];
+  if (c.gancho) h = `<div class="tx">${linhas(c.gancho, k, true, 170)}</div>`;
+  else if (t) h = `<div class="tx">${linhas(t.t, k, !!t.gancho, c.tel ? 122 : 170)}${t.sub ? `<div class="m"><b>${t.sub}</b></div>` : ''}</div>`;
+  else if (c.prato) { const [pos, nome, tempo, sub] = c.prato, e = out((k - 4) / 8); h = `<div class="tx">${linhas(nome.split('|'), k, false, sub ? 190 : 140)}<div class="m" style="${sobe(e, 30)}"><b>${tempo}</b><span>${sub ?? pos}</span></div></div>`; }
+  som.style.background = veu; T.innerHTML = h; await Promise.all([...T.querySelectorAll('img')].map((i) => i.decode())); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+window.total = V.total; window.pronto = true;
+</script></html>

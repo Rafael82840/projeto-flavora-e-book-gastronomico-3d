@@ -1,6 +1,6 @@
 # Semana da FLAVORA: 04 a 10/01/2027
 
-**Status: proposta, aguardando ok.** Nada foi agendado. De 28/12 a 03/01 o perfil já está ocupado com outro produto, e a regra da agência é um produto por vez.
+**Status: tudo gravado, em rascunho no Metricool.** De 28/12 a 03/01 o perfil está ocupado com outro produto, e a regra da agência é um produto por vez. Falta só o link da FLAVORA na bio para ligar os agendamentos.
 
 Meta: 7 publicações no ar, campanha de R$ 43 medida até domingo. Para empatar o anúncio são precisas 3 vendas. Venda não é promessa, é o número a acompanhar.
 
@@ -16,15 +16,19 @@ Meta: 7 publicações no ar, campanha de R$ 43 medida até domingo. Para empatar
 
 ## Publicações
 
-| Dia | Formato | Gancho | Nota | Arquivos | Status |
-|---|---|---|---|---|---|
-| Seg 4 | Carrossel que ensina | Chegou tarde? 5 pratos rápidos | 79 | `carrossel-rapido/`, `legenda-carrossel-rapido.txt` | Pronto |
-| Ter 5 | Reels de alcance | Sobrou tomate na sua geladeira? 6 pratos antes de estragar | 84,4 | `video-reels-9x16.mp4`, `legenda-video.txt` | Pronto |
-| Qua 6 | Post de confiança | Não compre este livro se você quer foto real de comida | 81,4 | `posts/confianca.jpg`, `legenda-post-confianca.txt` | Pronto |
-| Qui 7 | Reels de venda | Por R$ 27,90, o que você leva? | 81,4 | `roteiro-reels-venda.txt`, `legenda-reels-venda.txt` | Falta gravar |
-| Sex 8 | Carrossel de desejo | Sobrou tomate? 6 pratos para hoje | 79 | `carrossel/`, `legenda-carrossel.txt` | Pronto |
-| Sáb 9 | Reels de conexão | Você come sempre a mesma coisa? 6 países, 30 pratos | 80,8 | `roteiro-reels-paises.txt`, `legenda-reels-paises.txt` | Falta gravar |
-| Dom 10 | Post de conversa | Qual destes 3 pratos você faria hoje? | 81,4 | `posts/conversa.jpg`, `legenda-post-conversa.txt` | Pronto |
+Horários pelos melhores valores do Metricool para esta conta, lidos em 29/12: Instagram às 10h; TikTok às 18h de segunda a quinta e às 12h de sexta a domingo.
+
+| Dia | Formato | Gancho | Nota | Instagram, 10h | TikTok | Status |
+|---|---|---|---|---|---|---|
+| Seg 4 | Carrossel que ensina | Chegou tarde? 5 pratos rápidos | 79 | `semana/capa-carrossel-rapido.mp4` + `carrossel-rapido/02` a `08` | 18h, `semana/tiktok-rapido.mp4` | Rascunho |
+| Ter 5 | Reels de alcance | Sobrou tomate na sua geladeira? 6 pratos antes de estragar | 84,4 | `video-reels-9x16.mp4` | 18h, mesmo vídeo | Rascunho |
+| Qua 6 | Post de confiança, animado | Não compre este livro se você quer foto real de comida | 81,4 | `semana/post-confianca.mp4` | 18h, mesmo vídeo | Rascunho |
+| Qui 7 | Reels de venda | Por R$ 27,90, o que você leva? | 81,4 | `semana/reels-venda.mp4` | 18h, mesmo vídeo | Rascunho |
+| Sex 8 | Carrossel de desejo | Sobrou tomate? 6 pratos para hoje | 79 | `semana/capa-carrossel-tomate.mp4` + `carrossel/02` a `09` | 12h, fotos do carrossel | Rascunho |
+| Sáb 9 | Reels de conexão | Você come sempre a mesma coisa? 6 países, 30 pratos | 80,8 | `semana/reels-paises.mp4` | 12h, mesmo vídeo | Rascunho |
+| Dom 10 | Post de conversa, animado | Qual destes 3 pratos você faria hoje? | 81,4 | `semana/post-conversa.mp4` | 12h, mesmo vídeo | Rascunho |
+
+Legendas do Instagram em `textos/legenda-*.txt` e do TikTok em `textos/tiktok-*.txt`. Rascunho não sai sozinho: vira agendamento quando a bio apontar para a FLAVORA.
 
 A nota mede a clareza do gancho. Não prevê visualização nem venda.
 

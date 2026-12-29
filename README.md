@@ -45,6 +45,9 @@ python tools/fotos/filme3d.py <glb> <quadros>/final <cena> 0 200 648 1152 14    
 node tools/divulgacao/som.mjs <base do vite> <som.wav>                               # música e efeitos
 node tools/divulgacao/filme.mjs <quadros> <saída> <916|45> <reels|anuncio> 0 463     # quadros com texto
 node tools/divulgacao/carrossel.mjs <fotos> <saída> <reels|anuncio> [telas] [tomate|rapido|posts]   # telas e posts
+node tools/divulgacao/telas-celular.mjs <base do app> <quadros>/tel                   # telas reais do livro para o celular
+node tools/divulgacao/serie.mjs <quadros> <saída> <vídeo> [conferir]                  # vídeos da semana (roteiro em series.js)
+node tools/divulgacao/som.mjs <base do vite> <som.wav> <trilha> <vídeo>               # som de cada vídeo da semana
 ```
 
 ## Publicar

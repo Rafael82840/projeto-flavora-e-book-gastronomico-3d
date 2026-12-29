@@ -22,6 +22,13 @@ SHOTS = {
     'tapioca': dict(id='tapioca-com-queijo', bg='#6a2a78', n=2, lay={}, cam=[(0, -96, 36, 5.7, .15), (1, -96, 36, 5.7, .15)]),
     'guacamole': dict(id='guacamole', bg='#a4001c', n=2, lay={}, cam=[(0, -70, 26, 7.6, .3), (1 / 24, -96, 36, 8.6, .2)]),
     'quesadilla': dict(id='quesadilla', bg='#3f6b2a', n=2, lay={}, cam=[(0, -96, 36, 5.7, .15), (1, -96, 36, 5.7, .15)]),
+    # Os mesmos pratos em movimento, para os vídeos de países, venda e pratos rápidos.
+    'acai-v': dict(id='acai-com-frutas', bg='#5a2370', n=31, lay={'banana': (-.4, .5), 'morango-metade': (-.1, .5), 'granola': (.15, .6), 'hortela': (.85, .1)}, cam=[(0, -58, 26, 5.3, .5), (1.25, -80, 40, 6.2, .42)]),
+    'tamagoyaki-v': dict(id='tamagoyaki', bg='#14506a', n=31, lay={'cebolinha': (-.2, .6), 'gergelim': (.2, .7)}, cam=[(0, -118, 25, 4.9, .45), (1.25, -96, 38, 5.8, .32)]),
+    'guacamole-v': dict(id='guacamole', bg='#a4001c', n=31, lay={'abacate-cubo': (-.5, .7), 'tomate-cubo': (-.25, .7), 'cebola-roxa-cubo': (.05, .6), 'nacho': (.2, .6), 'coentro': (.7, .2), 'limao-gomo': (.85, .1)}, cam=[(0, -66, 25, 6.6, .6), (1.25, -90, 37, 8.0, .5)]),
+    'omelete-v': dict(id='omelete-francesa', bg='#0f6f7c', n=31, lay={'tomate-cereja-metade': (-.2, .5), 'cebolinha-fina': (0, .8), 'salsinha': (.8, .2)}, cam=[(0, -62, 26, 4.9, .3), (1.25, -84, 38, 5.8, .2)]),
+    'tapioca-v': dict(id='tapioca-com-queijo', bg='#6a2a78', n=31, lay={'coalho-dourado': (-.3, .7), 'queijo-ralado': (.2, .7)}, cam=[(0, -116, 26, 4.9, .36), (1.25, -96, 38, 5.9, .3)]),
+    'quesadilla-v': dict(id='quesadilla', bg='#3f6b2a', n=31, lay={'jalapeno': (-.1, .5), 'coentro': (.45, .3), 'limao-gomo': (.8, .1)}, cam=[(0, -64, 26, 4.9, .36), (1.25, -86, 38, 5.9, .3)]),
     'celular': dict(lay={}, bg='#a4001c', n=80, cam=[(0, -114, 13, 7.6, 2.12), (1.3, -99, 9, 6.7, 2.24), (3.3, -88, 6, 6.3, 2.28)]),
 }
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; random.seed(7)
